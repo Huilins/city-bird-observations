@@ -1,0 +1,224 @@
+@charset "utf-8";
+/* ==========================================================
+   城市鸟类观测记录网 —— 全站语音朗读控件 css/read.css
+   1. 悬浮朗读按钮
+   2. 朗读面板：播放/暂停、停止、语速、进度
+   3. 正在朗读的段落高亮
+   4. 手机端适配
+   ========================================================== */
+
+/* ---------- 1. 悬浮按钮 ---------- */
+.reader-launcher {
+  position: fixed;
+  left: 26px;
+  bottom: 26px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background-color: #165f39;
+  color: #f6f4ec;
+  font-family: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(22, 95, 57, 0.28);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reader-launcher:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(22, 95, 57, 0.34);
+}
+
+/* 按钮里的喇叭图标：用站内 iconfont 字体图标，不用 emoji */
+.reader-launcher .iconfont {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.reader-launcher:focus-visible {
+  outline: 3px solid #35835a;
+  outline-offset: 3px;
+}
+
+/* 打开面板时按钮保持同一深绿色，不做变色 */
+.reader-launcher[aria-expanded="true"] {
+  background-color: #165f39;
+}
+
+/* ---------- 2. 朗读面板 ---------- */
+.reader-panel {
+  position: fixed;
+  left: 26px;
+  bottom: 82px;
+  z-index: 901;
+  width: min(300px, calc(100vw - 52px));
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 16px 18px 14px;
+  background-color: #fffdf7;
+  border: 1px solid #e3ddc9;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(52, 76, 59, 0.2);
+  font-family: inherit;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.reader-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.reader-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.reader-title {
+  font-size: 15px;
+  color: #344c3b;
+  letter-spacing: 1px;
+}
+
+.reader-close {
+  padding: 2px 4px;
+  border: none;
+  background: none;
+  color: #858c7c;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.reader-close:hover {
+  color: #344c3b;
+}
+
+.reader-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.reader-btn {
+  flex: 1;
+  padding: 10px 0;
+  border: 1px solid #344c3b;
+  border-radius: 8px;
+  background-color: #344c3b;
+  color: #f6f4ec;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.reader-btn:hover {
+  background-color: #526c57;
+}
+
+.reader-btn.ghost {
+  background-color: #fffdf7;
+  color: #344c3b;
+}
+
+.reader-btn.ghost:hover {
+  background-color: #eaf1e8;
+}
+
+.reader-btn:focus-visible,
+.reader-rate-btn:focus-visible,
+.reader-close:focus-visible {
+  outline: 2px solid #35835a;
+  outline-offset: 2px;
+}
+
+.reader-rate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #858c7c;
+}
+
+.reader-rate-btns {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.reader-rate-btn {
+  padding: 4px 10px;
+  border: 1px solid #d9d3c0;
+  border-radius: 6px;
+  background-color: #fffdf7;
+  color: #6d796e;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.reader-rate-btn.active {
+  border-color: #35835a;
+  background-color: #eaf1e8;
+  color: #165f39;
+}
+
+.reader-progress {
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 3px;
+  background-color: #eae6d9;
+  overflow: hidden;
+}
+
+.reader-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #165f39, #35835a);
+  transition: width 0.3s ease;
+}
+
+.reader-status {
+  min-height: 16px;
+  margin-top: 10px;
+  color: #858c7c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------- 3. 当前朗读段落高亮 ---------- */
+.reader-reading {
+  border-radius: 3px;
+  background-color: rgba(53, 131, 90, 0.16);
+  box-shadow: 0 0 0 5px rgba(53, 131, 90, 0.16);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ---------- 4. 手机端适配 ---------- */
+@media (max-width: 480px) {
+  .reader-launcher {
+    left: 16px;
+    bottom: 16px;
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .reader-panel {
+    left: 16px;
+    bottom: 64px;
+    width: calc(100vw - 32px);
+  }
+}

@@ -1,0 +1,485 @@
+/* ---------- 页面基础 ---------- */
+body {
+  margin: 0;
+  background-color: #f6f4ec;
+  color: #344c3b;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.english-title {
+  color: #858c7c;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 13px;
+}
+
+/* ---------- 主视觉 ---------- */
+.knowledge-hero {
+  min-height: 460px;
+  padding: 65px 8%;
+  background-color: #eae6d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 120px;
+  overflow: hidden;
+}
+
+.hero-content h1 {
+  font-size: 39px;
+  line-height: 1.5;
+  margin: 0 0 20px;
+  letter-spacing: 2px;
+}
+
+.hero-description {
+  color: #71816f;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  background-color: #344c3b;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.hero-button:hover {
+  background-color: #578e5b;
+}
+
+.hero-content {
+  max-width: 480px;
+}
+
+.hero-decoration {
+  flex: none;
+  width: 40%;
+  max-width: 740px;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(52, 76, 59, 0.18);
+}
+
+.hero-decoration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 通用标题 ---------- */
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+
+.section-heading > p:last-child {
+  color: #858c7c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ---------- 分类导航 ---------- */
+.category-section {
+  padding: 75px 10%;
+}
+
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category-item {
+  padding: 25px 15px;
+  background-color: #fffefa;
+  border: 1px solid #e5e2d7;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  color: #344c3b;
+  transition: 0.3s;
+}
+
+.category-item:hover {
+  transform: translateY(-5px);
+  border-color: #a8b69a;
+  box-shadow: 0 8px 20px rgba(52, 76, 59, 0.07);
+}
+
+/* 分类图片 */
+.category-image {
+  display: block;
+  width: calc(100% + 30px);
+  height: 140px;
+  margin: -25px -15px 18px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px 8px 0 0;
+}
+
+.category-item h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.category-item p {
+  color: #858c7c;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ---------- 知识卡片 ---------- */
+.knowledge-section {
+  padding: 65px 10%;
+}
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.knowledge-card {
+  padding: 25px;
+  background-color: #fffefa;
+  border: 1px solid #e5e2d7;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.knowledge-card:hover {
+  box-shadow: 0 8px 20px rgba(52, 76, 59, 0.06);
+}
+
+.card-number {
+  color: #a0a494;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* 鸟类行为知识卡片图片 */
+.card-image {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 6px;
+  margin: 16px 0 18px;
+}
+
+.knowledge-card h3 {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 13px;
+}
+
+.knowledge-card > p {
+  color: #858c7c;
+  font-size: 13px;
+  line-height: 1.9;
+  min-height: 72px;
+}
+
+.detail-btn {
+  padding: 0;
+  margin-top: 12px;
+  border: none;
+  background: none;
+  color: #578e5b;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.detail-btn span {
+  margin-left: 5px;
+}
+
+.card-detail {
+  display: none;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #e5e2d7;
+}
+
+.card-detail p {
+  color: #71816f;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.knowledge-card.expanded .card-detail {
+  display: block;
+}
+
+/* ---------- 观鸟入门 ---------- */
+.observation-section {
+  background-color: #eae6d9;
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.guide-intro {
+  padding: 30px;
+  background-color: #344c3b;
+  color: #f6f4ec;
+  border-radius: 8px;
+}
+
+.guide-intro h3 {
+  font-size: 23px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+.guide-intro p {
+  color: #d3ddcf;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.guide-step {
+  display: flex;
+  gap: 22px;
+  padding: 18px 0;
+  border-bottom: 1px solid #d7d4c8;
+}
+
+.guide-step > span {
+  color: #578e5b;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.guide-step h3 {
+  font-size: 15px;
+  margin: 0 0 9px;
+}
+
+.guide-step p {
+  color: #858c7c;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ---------- 生态保护 ---------- */
+.protection-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.protection-main {
+  padding: 35px;
+  background-color: #eae6d9;
+  border-radius: 8px;
+}
+
+.protection-main h3 {
+  font-size: 21px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.protection-main p {
+  color: #71816f;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.protection-point {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e5e2d7;
+}
+
+.protection-point > span {
+  color: #578e5b;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.protection-point h4 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.protection-point p {
+  color: #858c7c;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ---------- 文明观鸟 ---------- */
+.etiquette-section {
+  padding: 70px 10%;
+  background-color: #344c3b;
+  color: #f6f4ec;
+}
+
+.etiquette-heading {
+  margin-bottom: 35px;
+}
+
+.etiquette-heading .english-title {
+  color: #a8b69a;
+}
+
+.etiquette-heading h2 {
+  font-size: 25px;
+  margin: 0 0 12px;
+}
+
+.etiquette-heading > p:last-child {
+  color: #c2cfbd;
+  font-size: 13px;
+}
+
+.etiquette-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.etiquette-item {
+  padding: 23px 18px;
+  border: 1px solid #657866;
+  border-radius: 7px;
+}
+
+.etiquette-item > span {
+  color: #a8b69a;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.etiquette-item h3 {
+  font-size: 15px;
+  margin: 20px 0 12px;
+}
+
+.etiquette-item p {
+  color: #c2cfbd;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ---------- 页脚 ---------- */
+.knowledge-footer {
+  padding: 25px;
+  text-align: center;
+  color: #858c7c;
+  font-size: 12px;
+}
+
+/* ---------- 平板适配 ---------- */
+@media (max-width: 900px) {
+  .knowledge-hero {
+    padding: 55px 7%;
+    gap: 80px;
+  }
+
+  .hero-content {
+    max-width: 50%;
+  }
+
+  .hero-decoration {
+    width: 42%;
+    max-width: none;
+    flex: none;
+  }
+
+  .hero-content h1 {
+    font-size: 33px;
+  }
+
+  .category-list,
+  .etiquette-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .knowledge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .guide-layout {
+    gap: 30px;
+  }
+}
+
+/* ---------- 手机适配 ---------- */
+@media (max-width: 600px) {
+  .knowledge-hero {
+    min-height: 300px;
+    padding: 45px 7%;
+    gap: 0;
+  }
+
+  .hero-content {
+    max-width: none;
+  }
+
+  .hero-content h1 {
+    font-size: 24px;
+  }
+
+  .hero-decoration {
+    width: 92px;
+    height: 118px;
+    flex: none;
+    margin-left: 14px;
+  }
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .category-section,
+  .knowledge-section {
+    padding: 45px 7%;
+  }
+
+  .category-list,
+  .knowledge-grid,
+  .etiquette-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-layout,
+  .protection-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .etiquette-section {
+    padding: 45px 7%;
+  }
+}

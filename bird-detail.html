@@ -1,0 +1,177 @@
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>鸟类档案 - BIRDING</title>
+
+          <link rel="stylesheet" href="css/navbar.css">
+      <link rel="stylesheet" href="css/bird-detail.css">
+  <link rel="stylesheet" href="css/font/iconfont.css" />
+    <link rel="stylesheet" href="css/read.css" />
+  </head>
+
+  <body>
+    <!-- 导航栏 -->
+        <header class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-text">BIRDING</span>
+        <div class="logo-slot"><img src="img/开屏_transparent.png" alt="BIRDING"></div>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="birds.html" class="active">鸟类图鉴</a></li>
+          <li><a href="places.html">观鸟地点</a></li>
+          <li><a href="records.html">观测日志</a></li>
+          <li><a href="knowledge.html">鸟类知识</a></li>
+          <li><a href="my.html">我的</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- 面包屑 -->
+      <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <a href="birds.html">鸟类图鉴</a>
+        <span>/</span>
+        <span id="breadcrumb-name">鸟类档案</span>
+      </div>
+
+      <!-- 鸟类主视觉 -->
+      <section class="bird-hero">
+        <div class="hero-image">
+          <img id="bird-image" src="" alt="鸟类图片" />
+        </div>
+
+        <div class="hero-info">
+          <p class="english-label">SPECIES PROFILE</p>
+          <h1 id="bird-name">鸟类名称</h1>
+          <p class="english-name" id="bird-english">English Name</p>
+          <p class="hero-description" id="bird-intro"></p>
+          <div class="bird-tags" id="bird-tags"></div>
+        </div>
+      </section>
+
+      <!-- 基础资料 -->
+      <section>
+        <div class="section-title">
+          <small>BASIC INFORMATION</small>
+          <h2>基础资料</h2>
+        </div>
+
+        <div class="basic-info">
+          <div class="info-item">
+            <small>学名</small>
+            <p id="bird-scientific"></p>
+          </div>
+
+          <div class="info-item">
+            <small>所属科</small>
+            <p id="bird-family"></p>
+          </div>
+
+          <div class="info-item">
+            <small>主要栖息环境</small>
+            <p id="bird-habitat"></p>
+          </div>
+
+          <div class="info-item">
+            <small>活动特点</small>
+            <p id="bird-activity"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 详细介绍 -->
+      <section class="detail-layout">
+        <div class="detail-content">
+          <div class="detail-section" id="appearance">
+            <h3>01 / 外形特征</h3>
+            <p id="bird-appearance"></p>
+          </div>
+
+          <div class="detail-section" id="habit">
+            <h3>02 / 生活习性</h3>
+            <p id="bird-habit"></p>
+          </div>
+
+          <div class="detail-section" id="food">
+            <h3>03 / 食性特点</h3>
+            <p id="bird-food"></p>
+          </div>
+
+          <div class="detail-section" id="distribution">
+            <h3>04 / 栖息环境与分布</h3>
+            <p id="bird-distribution"></p>
+          </div>
+        </div>
+
+        <!-- 右侧目录 -->
+        <aside class="side-card">
+          <h3>档案目录</h3>
+
+          <a href="#appearance">外形特征</a>
+          <a href="#habit">生活习性</a>
+          <a href="#food">食性特点</a>
+          <a href="#distribution">栖息环境与分布</a>
+
+          <div class="side-tip">
+            观察鸟类时，可以从体型、羽色、行为和周围环境入手，逐步判断鸟类的种类。
+          </div>
+        </aside>
+      </section>
+
+      <!-- 观测建议 -->
+      <section class="observation-box">
+        <div>
+          <small>OBSERVATION GUIDE</small>
+          <h3>如何观察这种鸟？</h3>
+          <p id="bird-observation"></p>
+        </div>
+
+        <div class="observation-number">01</div>
+      </section>
+
+      <!-- 相关鸟类 -->
+      <section class="related-section">
+        <div class="section-title">
+          <small>MORE SPECIES</small>
+          <h2>探索其他鸟类</h2>
+        </div>
+
+        <div class="related-list" id="related-list"></div>
+      </section>
+
+      <!-- 返回图鉴 -->
+      <div class="back-area">
+        <a href="birds.html" class="back-button">返回鸟类图鉴 →</a>
+      </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-logo">BIRDING</div>
+          <p>发现天空中的邻居，记录城市里的自然。</p>
+        </div>
+
+        <div class="footer-right">
+          城市鸟类观测记录网 © 2026
+        </div>
+      </div>
+    </footer>
+
+    <!-- 返回顶部 -->
+    <button class="top-button" id="top-button">
+      <span class="iconfont icon-xiangshang" aria-hidden="true"></span>
+    </button>
+
+    <script src="js/bird-detail.js"></script>
+  <script src="js/read.js"></script>
+  </body>
+</html>

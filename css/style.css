@@ -1,0 +1,859 @@
+@charset "utf-8";
+/* ==========================================================
+   城市鸟类观测记录网 —— 全站公共样式 css/style.css
+   1. 重置样式与页面基础
+   2. 导航栏 / 页脚（各页面统一）
+   3. 首页各区块：轮播、图鉴、生境、指南、影像
+   4. 返回顶部按钮
+   5. 平板（768px）与手机（480px）适配
+   ========================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #f6f4ec;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.hero {
+  width: 100%;
+  height: 100vh; /*可视窗口高度*/
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  background-color: #f6f4ec;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+.hero h2 {
+  color: #344c3b;
+  font-size: 48px;
+}
+.hero p {
+  color: #858c7c;
+  font-size: 16px;
+}
+.hero button {
+  background-color: #344c3b;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  cursor: pointer;
+  margin-top: 15px;
+  border-radius: 4px;
+}
+.hero button:hover {
+  background-color: #526c57;
+}
+.bird {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+  width: 100px;
+
+  transition:
+    left 1.5s ease,
+    top 1.5s ease,
+    width 1.5s ease,
+    transform 1.5s ease;
+}
+.bird img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 导航栏样式已统一到 css/navbar.css，三页共用 */
+
+/* 首页介绍区域 */
+.intro {
+    background: linear-gradient(
+        180deg,
+        #0f4a2c 0%,
+        #165f39 55%,
+        #35835a 100%
+    );
+    padding: 42px 20px;
+}
+
+.wrap {
+    color: #f3f1e7;
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.wrap h1 {
+    color: #f3f1e7;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.wrap p {
+    color: #e0e6d9;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+/* 每个模块的标题 */
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title p {
+  color: #858c7c;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.section-title h2 {
+  color: #344c3b;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+/* 标题图标：大小、颜色与标题文字保持一致 */
+.section-title h2 .iconfont {
+  font-size: 32px;
+  color: #344c3b;
+  margin-left: 12px; /*图标在标题文字右侧，留出间距*/
+  vertical-align: middle;
+}
+
+.section-title span {
+  color: #858c7c;
+  font-size: 14px;
+}
+
+/* 每日推荐轮播 */
+.recommend {
+  padding: 80px 10%;
+  background-color: #f6f4ec;
+}
+
+.recommend-carousel {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: #eae6d9;
+  border-radius: 8px;
+  padding: 35px 55px 65px;
+  overflow: hidden;
+}
+
+/* 轮播页面 */
+.recommend-slide {
+  display: none;
+  align-items: center;
+  gap: 40px;
+  min-height: 280px;
+}
+
+.recommend-slide.active {
+  display: flex;
+  animation: fadeIn 0.5s ease;
+}
+
+/* 推荐图片 */
+.recommend-img {
+  width: 50%;
+  height: 260px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #a8b69a;
+}
+
+.recommend-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 推荐文字 */
+.recommend-text {
+  flex: 1;
+}
+
+.recommend-text h2 {
+  color: #344c3b;
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.recommend-text p {
+  color: #858c7c;
+  line-height: 1.8;
+}
+
+.recommend-text .english-name {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* 左右切换按钮 */
+.carousel-btn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background-color: #578e5b;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.carousel-btn:hover {
+  background-color: #344c3b;
+}
+
+.carousel-btn.prev {
+  left: 10px;
+}
+
+.carousel-btn.next {
+  right: 10px;
+}
+
+/* 底部圆点 */
+.carousel-dots {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 50%;
+  background-color: #b8c5b5;
+  cursor: pointer;
+}
+
+.dot.active {
+  background-color: #578e5b;
+  transform: scale(1.2);
+}
+
+/* 图片切换淡入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 鸟类图鉴 */
+.bird-gallery {
+  padding: 80px 10%;
+  background-color: #eae6d9;
+}
+
+.bird-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /*一行三张,多出来的自动换行*/
+  gap: 25px;
+}
+
+/* 整张卡片就是一个链接：<a> 默认是行内元素，要改成块级，并去掉下划线 */
+.bird-card {
+  display: block;
+  background-color: #f6f4ec;
+  border-radius: 8px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* 悬停时整卡轻轻上浮，提示“这里可以点” */
+.bird-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(52, 76, 59, 0.13);
+}
+
+.bird-picture {
+  position: relative; /*给悬浮标签提供定位参照*/
+  height: 200px;
+  overflow: hidden; /*图片在框内裁掉，不外溢*/
+  background-color: #a8b69a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #344c3b;
+}
+.bird-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /*按比例裁剪填充*/
+  display: block; /*去掉行内元素底部缝隙*/
+}
+
+/* 悬浮标签：绝对定位在图片右上角，鼠标移入才浮出 */
+.card-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  background-color: rgba(22, 95, 57, 0.9);
+  color: #fff;
+  font-size: 12px;
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.bird-card:hover .card-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 遮罩：鼠标移入时在图片上盖一层半透明深绿，并浮出“查看档案” */
+.bird-picture::after {
+  content: "查看档案";
+  position: absolute;
+  inset: 0; /* 上下左右都贴住图片边缘 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(22, 95, 57, 0.55); /* 半透明深绿遮罩 */
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 3px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none; /* 遮罩不挡点击，否则整卡链接点不到 */
+}
+
+.bird-card:hover .bird-picture::after {
+  opacity: 1;
+}
+
+.bird-info {
+  padding: 22px;
+}
+
+.bird-info h3 {
+  color: #344c3b;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.bird-info p {
+  color: #858c7c;
+  font-size: 14px;
+  margin-bottom: 18px;
+  /* 文本溢出省略：介绍最多两行，超出部分显示省略号 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bird-info span {
+  color: #a8b69a;
+  font-size: 10px;
+  letter-spacing: 1px;
+  /* 英文名太长时一行装不下，直接省略 */
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* 城市观鸟指南 */
+.bird-guide {
+  padding: 85px 10%;
+  background-color: #f6f4ec;
+}
+
+/* 指南卡片排列 */
+.guide-list {
+  display: flex;
+  gap: 25px;
+}
+
+/* 单个指南卡片 */
+.guide-card {
+  flex: 1;
+  padding: 30px;
+  background: linear-gradient(155deg, #f2efe3 0%, #e2ddca 100%);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(52, 76, 59, 0.06);
+}
+
+/* 鼠标移动时卡片上浮 */
+.guide-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(52, 76, 59, 0.13);
+}
+
+/* 卡片编号 */
+.guide-number {
+  display: flex;
+  margin-bottom: 22px;
+}
+
+.guide-num {
+  margin-left: auto; /*编号靠右，三张卡片位置一致*/
+  color: #a8b69a;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+/* 卡片标题 */
+.guide-card h3 {
+  color: #344c3b;
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+/* 卡片文字 */
+.guide-card p {
+  color: #858c7c;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* 卡片底部装饰 */
+.guide-tag {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 5px 12px;
+  background-color: #d6ddca;
+  color: #526c57;
+  font-size: 11px;
+  border-radius: 20px;
+}
+/* 鸟类影像 */
+.video-section {
+  padding: 60px 8%;
+  background-color: #f5f8f5;
+}
+
+.video-container {
+  max-width: 900px;
+  margin: 30px auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.video-container video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 数据说明小字 */
+.stats-note {
+  margin-top: 25px;
+  text-align: center;
+  color: #d6ddca;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+/* 返回顶部按钮：固定定位 */
+.back-to-top {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #165f39, #35835a);
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 95, 57, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 返回顶部按钮里的向上图标（iconfont 字体图标） */
+.back-to-top .iconfont {
+  font-size: 22px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  transform: translateY(-4px);
+}
+
+/* 页脚 */
+.footer {
+  background-color: #344c3b; /* 兜底：渐变不支持时用观测日志页的深绿 */
+  background: linear-gradient(180deg, #165f39 0%, #344c3b 100%);
+  color: #f6f4ec;
+  padding: 45px 10% 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 30px;
+}
+
+.footer-about h3,
+.footer-links h3 {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.footer-about p {
+  font-size: 14px;
+  color: #c8d2c5;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: #c8d2c5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  border-top: 1px solid #687b6b;
+  padding-top: 20px;
+  text-align: center;
+  color: #c8d2c5;
+  font-size: 12px;
+  line-height: 2;
+}
+/* 城市观鸟生境 */
+.bird-stats {
+    padding: 80px 10%;
+    background-color: #eae6d9;
+}
+
+.bird-stats .section-title h2 {
+    color: #344c3b;
+}
+
+.bird-stats .section-title p,
+.bird-stats .section-title span {
+    color: #858c7c;
+}
+
+/* 生境卡片 */
+.habitat-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.habitat-card {
+    padding: 30px;
+    min-height: 230px;
+    background-color: #f6f4ec;
+    border-radius: 8px;
+    border: 1px solid #dedccb;
+    transition: all 0.3s ease;
+}
+
+.habitat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(52, 76, 59, 0.1);
+}
+
+.habitat-number {
+    color: #8b9a80;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.habitat-card h3 {
+    color: #344c3b;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.habitat-card p {
+    color: #858c7c;
+    font-size: 14px;
+    line-height: 1.9;
+    min-height: 54px;
+}
+
+.habitat-place {
+    display: block;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e2d7;
+    color: #578e5b;
+    font-size: 12px;
+}
+/* ---------- 首页内容入口：统一成「文字 + 箭头」的链接，不要边框 ---------- */
+.more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #578e5b;
+  text-decoration: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.more-btn span {
+  transition: transform 0.3s ease;
+}
+
+.more-btn:hover {
+  color: #344c3b;
+}
+
+.more-btn:hover span {
+  transform: translateX(5px);
+}
+
+/* 轮播里的入口：只要和上面的描述文字拉开距离，其余沿用 .more-btn */
+.recommend-text .more-btn {
+  margin-top: 20px;
+}
+
+/* 区块底部的按钮：外层 .more-wrap 只负责居中，下边距写在这里 */
+.more-wrap {
+  text-align: center;
+}
+
+.more-wrap .more-btn {
+  margin-top: 30px;
+}
+
+/* ---------------平板适配 ----------------*/
+@media (max-width: 768px) {
+  /* 图鉴卡片改成两列 */
+  .bird-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+ .guide-list {
+    flex-wrap: wrap;
+}
+
+.habitat-list {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+  .guide-card {
+    flex: 1 1 45%;
+  }
+
+  .recommend-slide {
+    gap: 20px;
+  }
+
+  .recommend-carousel {
+    padding: 25px 45px 60px;
+  }
+}
+
+/* 手机适配 */
+
+@media (max-width: 480px) {
+  /* 鸟类卡片改为一列 */
+  .bird-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* 缩小内容区域的左右留白 */
+  .bird-gallery,
+  .intro {
+    padding: 40px 6%;
+  }
+
+  .bird-guide,
+  .bird-stats {
+    padding: 45px 6%;
+  }
+
+  /* -------手机开屏适配 ---------*/
+  .hero h2 {
+    font-size: 30px;
+    line-height: 1.5;
+  }
+
+  .hero p {
+    font-size: 14px;
+    padding: 0 15px;
+  }
+
+  .hero button {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+
+  /* 每日推荐手机适配 */
+  .recommend-img {
+    width: 100%;
+    height: 220px;
+  }
+
+  .recommend-slide {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .recommend-carousel {
+    padding: 22px 40px 62px;
+  }
+
+  .recommend-text {
+    width: 100%;
+  }
+
+  .recommend-text h2 {
+    font-size: 24px;
+  }
+
+  /* 网站介绍手机适配 */
+  .wrap h1 {
+    font-size: 24px;
+    line-height: 1.5;
+  }
+
+  .wrap p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* 鸟类图鉴手机适配 */
+  .bird-picture {
+    height: 220px;
+  }
+
+  /* 首页手机端通用适配 */
+  body {
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  .section-title {
+    padding: 0 10px;
+  }
+
+  .section-title p {
+    font-size: 11px;
+  }
+
+  .section-title h2 {
+    font-size: 24px;
+  }
+
+  .section-title span {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+
+  /* 页脚手机适配 */
+  .footer {
+    padding: 35px 6% 20px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    font-size: 11px;
+  }
+
+ /* 观鸟生境手机适配 */
+.habitat-list {
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.habitat-card {
+    min-height: auto;
+    padding: 25px;
+}
+
+.habitat-number {
+    margin-bottom: 20px;
+}
+
+.habitat-card p {
+    min-height: auto;
+}
+
+  .stats-item {
+    border-right: none;
+    border-bottom: 1px solid #687b6b;
+    padding: 18px;
+  }
+
+  .stats-item:last-child {
+    border-bottom: none;
+  }
+
+  .stats-item h3 {
+    font-size: 30px;
+  }
+
+  /* 首页入口手机适配：字号缩小一档 */
+  .more-btn {
+    gap: 8px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,562 @@
+
+/* =========================
+   观鸟地点页面
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f6f4ec;
+    color: #344c3b;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+.places-page {
+    width: 86%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+
+/* 页面标题 */
+
+.page-heading {
+    padding: 75px 0 45px;
+    position: relative;
+}
+
+.english-title {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #858c7c;
+    margin-bottom: 20px;
+}
+
+.page-heading h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.heading-text {
+    font-size: 14px;
+    color: #858c7c;
+    line-height: 1.9;
+}
+
+.heading-line {
+    width: 55px;
+    height: 2px;
+    background-color: #578e5b;
+    margin-top: 30px;
+}
+
+.heading-note {
+    position: absolute;
+    right: 0;
+    bottom: 45px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #a8ad9f;
+}
+
+
+/* 分类筛选 */
+
+.filter-section {
+    border-top: 1px solid #e3e0d5;
+    border-bottom: 1px solid #e3e0d5;
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.filter-title span {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.filter-title small {
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a0a594;
+}
+
+.filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-btn {
+    padding: 9px 18px;
+    border: 1px solid #d9ddcf;
+    border-radius: 30px;
+    background: transparent;
+    color: #687568;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #344c3b;
+    color: #fff;
+    border-color: #344c3b;
+}
+
+
+/* 地点数量 */
+
+.result-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 35px 0 20px;
+}
+
+.result-info > span {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #a0a594;
+}
+
+.result-info p {
+    font-size: 13px;
+    color: #858c7c;
+}
+
+.result-info strong {
+    color: #578e5b;
+    font-size: 17px;
+}
+
+
+/* 地点卡片布局 */
+
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 28px;
+    align-items: start;
+}
+
+.location-card {
+    background-color: #fffef9;
+    overflow: hidden;
+    border-radius: 4px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(52, 76, 59, 0.09);
+}
+
+.location-card.large-card {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+}
+
+
+/* 风景图片占位区域 */
+
+.location-image {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 地点实景图：铺满图片区域，按比例裁切不变形，hover 时轻微放大 */
+.location-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.location-card:hover .location-image img {
+    transform: scale(1.05);
+}
+
+.large-card .location-image {
+    height: 100%;
+    min-height: 300px;
+}
+
+.image-park {
+    background: linear-gradient(135deg, #9ba98b, #536f55 55%, #344c3b);
+}
+
+.image-garden {
+    background: linear-gradient(135deg, #c1c9a7, #829875 55%, #526c50);
+}
+
+.image-coast {
+    background: linear-gradient(135deg, #c4d2c7, #829e9c 55%, #557b7c);
+}
+
+.image-river {
+    background: linear-gradient(135deg, #b8c9b3, #75958b 55%, #496c65);
+}
+
+.image-water {
+    background: linear-gradient(135deg, #d0d4b8, #92a88f 55%, #587e75);
+}
+
+.image-seaside {
+    background: linear-gradient(135deg, #c7d0c1, #91a69b 55%, #647f80);
+}
+
+.location-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(30, 55, 39, 0.35),
+        transparent 65%
+    );
+}
+
+.image-label,
+.image-number {
+    position: absolute;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.85);
+    /* 实景照片上方偏亮时，白字靠阴影保证可读 */
+    text-shadow: 0 1px 8px rgba(25, 45, 32, 0.55);
+}
+
+.image-label {
+    top: 20px;
+    left: 22px;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.image-number {
+    right: 22px;
+    bottom: 15px;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 300;
+}
+
+
+/* 卡片文字 */
+
+.location-content {
+    padding: 25px 27px 28px;
+}
+
+.location-meta {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    font-size: 12px;
+    color: #929987;
+    margin-bottom: 15px;
+}
+
+.location-content h2 {
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 13px;
+    letter-spacing: 1px;
+}
+
+.location-desc {
+    color: #858c7c;
+    font-size: 13px;
+    line-height: 1.9;
+    min-height: 50px;
+    /* 文本溢出省略：简介最多两行，超出显示省略号 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* 鸟类标签 */
+
+.bird-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.bird-tags span {
+    padding: 5px 11px;
+    background-color: #edf0e7;
+    color: #647761;
+    border-radius: 2px;
+    font-size: 11px;
+}
+
+
+/* 观测提示按钮 */
+
+.detail-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border: none;
+    border-top: 1px solid #e9e7dc;
+    background: transparent;
+    color: #536b54;
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.detail-btn:hover {
+    color: #578e5b;
+}
+
+.detail-btn span {
+    font-size: 18px;
+    transition: transform 0.3s;
+}
+
+.detail-btn.open span {
+    transform: rotate(45deg);
+}
+
+
+/* 展开的观测提示 */
+
+.location-extra {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.location-extra p {
+    padding: 12px 0 0;
+    border-top: 1px dashed #e2e3d9;
+    color: #858c7c;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* 无结果提示 */
+
+.empty-message {
+    display: none;
+    text-align: center;
+    padding: 65px 0;
+    color: #929987;
+    font-size: 14px;
+}
+
+
+/* 底部倡议 */
+
+.bottom-note {
+    margin: 65px 0 75px;
+    padding: 28px 35px;
+    background-color: #eaece2;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.note-icon {
+    font-size: 28px;
+    color: #829875;
+}
+
+.bottom-note h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.bottom-note p {
+    font-size: 12px;
+    color: #858c7c;
+    line-height: 1.8;
+}
+
+
+/* 页脚 */
+
+.footer {
+    background-color: #344c3b;
+    color: #e9ebdf;
+    padding: 35px 7% 20px;
+}
+
+.footer-content {
+    text-align: center;
+    padding-bottom: 25px;
+}
+
+.footer-logo {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.footer-content p {
+    font-size: 12px;
+    color: #c1cbbb;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: #aeb9ac;
+}
+
+
+/* 平板适配 */
+
+@media (max-width: 900px) {
+    .places-page {
+        width: 90%;
+    }
+
+    .filter-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .heading-note {
+        display: none;
+    }
+}
+
+
+/* 手机适配 */
+
+@media (max-width: 600px) {
+    .page-heading {
+        padding: 50px 0 35px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+    }
+
+    .heading-text {
+        font-size: 12px;
+    }
+
+    .location-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .location-card.large-card {
+        grid-column: span 1;
+        display: block;
+    }
+
+    .large-card .location-image {
+        min-height: 210px;
+    }
+
+    .location-image {
+        height: 200px;
+    }
+
+    .location-content {
+        padding: 22px;
+    }
+
+    .filter-list {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 8px 13px;
+        font-size: 12px;
+    }
+
+    .bottom-note {
+        padding: 22px;
+        margin: 45px 0;
+    }
+}
+/* =========================
+   分页（首页 / 上一页 / 页码 / 下一页 / 末页）
+========================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 50px 0 10px;
+}
+
+.page-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #d9ddd3;
+    background-color: transparent;
+    color: #7c8579;
+    font-family: inherit;
+    font-size: 13px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.page-btn:hover,
+.page-btn.active {
+    background-color: #344c3b;
+    color: #ffffff;
+    border-color: #344c3b;
+}
+
+.page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* 手机端分页按钮缩小 */
+@media screen and (max-width: 768px) {
+    .pagination {
+        gap: 6px;
+        margin: 35px 0 5px;
+    }
+
+    .page-btn {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的 - BIRDING</title>
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/my.css" />
+    <link rel="stylesheet" href="css/font/iconfont.css" />
+  <link rel="stylesheet" href="css/read.css" />
+  </head>
+
+  <body>
+    <!-- 导航栏 -->
+    <header class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-text">BIRDING</span>
+        <div class="logo-slot">
+          <img src="img/开屏_transparent.png" alt="BIRDING" />
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="birds.html">鸟类图鉴</a></li>
+          <li><a href="places.html">观鸟地点</a></li>
+          <li><a href="records.html">观测日志</a></li>
+          <li><a href="knowledge.html">鸟类知识</a></li>
+          <li><a href="my.html" class="active">我的</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="my-container">
+      <!-- 页面标题 -->
+      <section class="page-heading">
+        <p class="english-title">MY PROFILE</p>
+        <h1>我的主页</h1>
+        <p>在这里管理你的个人资料，记录与自然相遇的日常。</p>
+      </section>
+
+      <!-- 个人资料区域 -->
+      <section class="profile-layout">
+        <!-- 左侧资料预览 -->
+        <div class="profile-card">
+          <div class="profile-cover"></div>
+
+          <div class="profile-content">
+            <div class="avatar-box">
+              <img id="preview-avatar" alt="个人头像" />
+              <div id="default-avatar"><img src="img/头像.jpg" alt="头像"></div>
+            </div>
+
+            <h2 id="preview-name">自然观察者</h2>
+            <p class="profile-label">BIRDING MEMBER</p>
+
+            <div class="profile-divider"></div>
+
+            <p id="preview-bio" class="preview-bio">还没有填写个人简介。</p>
+
+            <div class="profile-tip">
+              <span><span class="iconfont icon-haoqixin"></span></span>
+              <p>保持好奇，发现身边的自然。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧编辑区域 -->
+        <div class="edit-card">
+          <div class="edit-heading">
+            <h2>编辑个人资料</h2>
+            <p>完善资料，让你的观鸟记录更有个人特色。</p>
+          </div>
+
+          <form id="profile-form">
+            <!-- 头像 -->
+            <div class="form-group">
+              <label>个人头像</label>
+
+              <div class="avatar-upload">
+                <div class="upload-preview">
+                  <img id="form-avatar" alt="当前头像" />
+                  <span id="form-default-avatar"
+                    ><img src="img/头像.jpg" alt="默认头像"
+                  /></span>
+                </div>
+
+                <div class="upload-info">
+                  <label for="avatar-input" class="upload-btn">
+                    更换头像
+                  </label>
+                  <input type="file" id="avatar-input" accept="image/*" />
+                  <p>支持 JPG、PNG 等图片，大小不超过 2MB。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 昵称 -->
+            <div class="form-group">
+              <label for="nickname">昵称</label>
+              <input
+                type="text"
+                id="nickname"
+                maxlength="20"
+                placeholder="请输入你的昵称"
+              />
+            </div>
+
+            <!-- 简介 -->
+            <div class="form-group">
+              <label for="bio">个人简介</label>
+              <textarea
+                id="bio"
+                maxlength="100"
+                rows="4"
+                placeholder="介绍一下自己，或者分享你的观鸟兴趣..."
+              ></textarea>
+              <p class="input-tip">最多输入100个字。</p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="save-btn">保存资料</button>
+            </div>
+
+            <p id="save-message" class="save-message"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="my-footer">
+      <p>© 2026 BIRDING · 发现天空中的邻居</p>
+    </footer>
+
+    <script src="js/my.js"></script>
+  <script src="js/read.js"></script>
+  </body>
+</html>

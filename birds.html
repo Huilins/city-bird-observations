@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鸟类图鉴 | BIRDING</title>
+
+      <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/birds.css">
+<link rel="stylesheet" href="css/font/iconfont.css">
+  <link rel="stylesheet" href="css/read.css">
+</head>
+
+<body>
+
+  <!-- 导航栏 -->
+    <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-text">BIRDING</span>
+      <div class="logo-slot"><img src="img/开屏_transparent.png" alt="BIRDING"></div>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="birds.html" class="active">鸟类图鉴</a></li>
+        <li><a href="places.html">观鸟地点</a></li>
+        <li><a href="records.html">观测日志</a></li>
+        <li><a href="knowledge.html">鸟类知识</a></li>
+        <li><a href="my.html">我的</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- 页面标题 -->
+  <section class="page-header">
+
+    <div class="breadcrumb">
+      首页 <span>/</span> 鸟类图鉴
+    </div>
+
+    <div class="header-content">
+
+      <div>
+        <p class="english-title">BIRD ENCYCLOPEDIA</p>
+
+        <h1>城市鸟类图鉴</h1>
+
+        <p class="header-description">
+          从熟悉的身影开始，认识城市里的鸟类邻居。
+        </p>
+      </div>
+
+      <div class="header-side">
+        <strong>01 — 09</strong>
+        <span>SPECIES ARCHIVE</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 页面主体 -->
+  <main class="main-container">
+
+    <!-- 搜索区域 -->
+    <section class="search-area">
+
+      <div class="search-title">
+        <h2>物种档案</h2>
+        <p>SPECIES DIRECTORY / 鸟类资料检索</p>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="输入鸟类名称、英文名或科属..."
+        >
+      </div>
+
+    </section>
+
+
+    <!-- 左侧筛选 + 右侧档案 -->
+    <div class="archive-layout">
+
+      <!-- 筛选栏 -->
+      <aside class="filter-sidebar">
+
+        <div class="filter-group">
+
+          <div class="filter-heading">
+            栖息环境
+            <span>HABITAT</span>
+          </div>
+
+          <ul class="filter-list">
+
+            <li>
+              <button class="filter-btn active" data-category="all">
+                <span>全部鸟类</span>
+                <span class="filter-number">09</span>
+              </button>
+            </li>
+
+            <li>
+              <button class="filter-btn" data-category="city">
+                <span>城市环境</span>
+                <span class="filter-number">05</span>
+              </button>
+            </li>
+
+            <li>
+              <button class="filter-btn" data-category="forest">
+                <span>林地环境</span>
+                <span class="filter-number">01</span>
+              </button>
+            </li>
+
+            <li>
+              <button class="filter-btn" data-category="water">
+                <span>水域环境</span>
+                <span class="filter-number">02</span>
+              </button>
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="sidebar-note">
+          <h3>观察小提示</h3>
+
+          <p>
+            观察鸟类时，可以先留意它们的体型、羽毛颜色和活动环境，再尝试辨认具体种类。
+          </p>
+        </div>
+
+      </aside>
+
+
+      <!-- 档案列表 -->
+      <section class="archive-content">
+
+        <div class="archive-toolbar">
+
+          <p>
+            当前显示 <strong id="resultCount">9</strong> 种鸟类
+          </p>
+
+          <span class="sort-label">按档案编号排列</span>
+
+        </div>
+
+
+        <div class="bird-list" id="birdList">
+
+          <!-- 01 树麻雀 -->
+          <article class="bird-record"
+            data-category="city"
+            data-search="树麻雀 Eurasian Tree Sparrow 麻雀科 城市 常见 栗褐色">
+
+            <div class="record-image">
+              <img src="img/树麻雀.jpg" alt="树麻雀">
+              <span class="record-index">01</span>
+            </div>
+
+            <div class="record-info">
+
+              <div>
+                <div class="record-top">
+                  <div>
+                    <p class="bird-family">麻雀科 · 麻雀属</p>
+                    <h3 class="bird-name">树麻雀</h3>
+                    <p class="bird-english">EURASIAN TREE SPARROW</p>
+                  </div>
+
+                  <span class="record-code">NO. 001</span>
+                </div>
+
+                <p class="bird-description">
+                  头部呈栗褐色，脸颊具有明显的黑色斑点。常在居民区、公园和乡村活动，是城市中较容易观察到的鸟类。
+                </p>
+              </div>
+
+              <div class="record-bottom">
+                <div class="bird-tags">
+                  <span class="bird-tag">城市环境</span>
+                  <span class="bird-tag">常见鸟类</span>
+                </div>
+
+                <a href="bird-detail.html?bird=tree-sparrow"
+                  class="detail-link">
+                  查看完整档案 <span>→</span>
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- 02 乌鸫 -->
+          <article class="bird-record"
+            data-category="city"
+            data-search="乌鸫 Common Blackbird 鸫科 城市 黑色 黄色嘴">
+
+            <div class="record-image">
+              <img src="img/乌鸫.jpg" alt="乌鸫">
+              <span class="record-index">02</span>
+            </div>
+
+            <div class="record-info">
+
+              <div>
+                <div class="record-top">
+                  <div>
+                    <p class="bird-family">鸫科 · 鸫属</p>
+                    <h3 class="bird-name">乌鸫</h3>
+                    <p class="bird-english">COMMON BLACKBIRD</p>
+                  </div>
+
+                  <span class="record-code">NO. 002</span>
+                </div>
+
+                <p class="bird-description">
+                  雄鸟全身羽毛大多呈黑色，嘴呈黄色。常在草地、灌木丛附近活动，以昆虫和果实等为食。
+                </p>
+              </div>
+
+              <div class="record-bottom">
+                <div class="bird-tags">
+                  <span class="bird-tag">城市环境</span>
+                  <span class="bird-tag">地面觅食</span>
+                </div>
+
+                <a href="bird-detail.html?bird=blackbird"
+                  class="detail-link">
+                  查看完整档案 <span>→</span>
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- 03 珠颈斑鸠 -->
+          <article class="bird-record"
+            data-category="city"
+            data-search="珠颈斑鸠 Spotted Dove 鸠鸽科 城市 黑白颈纹">
+
+            <div class="record-image">
+              <img src="img/珠颈斑鸠.jpg" alt="珠颈斑鸠">
+              <span class="record-index">03</span>
+            </div>
+
+            <div class="record-info">
+
+              <div>
+                <div class="record-top">
+                  <div>
+                    <p class="bird-family">鸠鸽科 · 斑鸠属</p>
+                    <h3 class="bird-name">珠颈斑鸠</h3>
+                    <p class="bird-english">SPOTTED DOVE</p>
+                  </div>
+
+                  <span class="record-code">NO. 003</span>
+                </div>
+
+                <p class="bird-description">
+                  颈侧具有黑色底纹和白色斑点，背部呈褐色。常在公园、居民区及开阔地带活动。
+                </p>
+              </div>
+
+              <div class="record-bottom">
+                <div class="bird-tags">
+                  <span class="bird-tag">城市环境</span>
+                  <span class="bird-tag">开阔地带</span>
+                </div>
+
+                <a href="bird-detail.html?bird=spotted-dove"
+                  class="detail-link">
+                  查看完整档案 <span>→</span>
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- 04 白鹭 -->
+          <article class="bird-record"
+            data-category="water"
+            data-search="白鹭 Little Egret 鹭科 水域 湿地 白色">
+
+            <div class="record-image">
+              <img src="img/白鹭.avif" alt="白鹭">
+              <span class="record-index">04</span>
+            </div>
+
+            <div class="record-info">
+
+              <div>
+                <div class="record-top">
+                  <div>
+                    <p class="bird-family">鹭科 · 白鹭属</p>
+                    <h3 class="bird-name">白鹭</h3>
+                    <p class="bird-english">LITTLE EGRET</p>
+                  </div>
+
+                  <span class="record-code">NO. 004</span>
+                </div>
+
+                <p class="bird-description">
+                  全身羽毛洁白，腿部修长，嘴呈黑色。常在河流、湖泊和湿地浅水区域寻找鱼类及其他小型动物。
+                </p>
+              </div>
+
+              <div class="record-bottom">
+                <div class="bird-tags">
+                  <span class="bird-tag">水域环境</span>
+                  <span class="bird-tag">涉禽</span>
+                </div>
+
+                <a href="bird-detail.html?bird=little-egret"
+                  class="detail-link">
+                  查看完整档案 <span>→</span>
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- 05 白头鹎 -->
+          <article class="bird-record"
+            data-category="city"
+            data-search="白头鹎 Light-vented Bulbul 鹎科 城市 鸟鸣">
+
+            <div class="record-image">
+              <img src="img/白头鹎.jpg" alt="白头鹎">
+              <span class="record-index">05</span>
+            </div>
+
+            <div class="record-info">
+
+              <div>
+                <div class="record-top">
+                  <div>
+                    <p class="bird-family">鹎科 · 鹎属</p>
+                    <h3 class="bird-name">白头鹎</h3>
+                    <p class="bird-english">LIGHT-VENTED BULBUL</p>
+                  </div>
+
+                  <span class="record-code">NO. 005</span>
+                </div>
+
+                <p class="bird-description">
+                  头部具有黑白相间的羽毛特征，腹部偏白，常在树木和灌木间活动，也能听到清脆的鸣叫声。
+                </p>
+              </div>
+
+              <div class="record-bottom">
+                <div class="bird-tags">
+                  <span class="bird-tag">城市环境</span>
+                  <span class="bird-tag">树栖鸟类</span>
+                </div>
+
+                <a href="bird-detail.html?bird=light-vented-bulbul"
+                  class="detail-link">
+                  查看完整档案 <span>→</span>
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- 06 喜鹊 -->
+          <article class="bird-record"
+            data-category="city"
+            data-search="喜鹊 Eurasian Magpie 鸦科 城市 黑白 羽毛">
+
+            <div class="record-image">
+              <img src="img/喜鹊.jpg" alt="喜鹊">
+              <span class="record-index">06</span>
+            </div>
+
+            <div class="record-info">
+
+              <div>
+                <div class="record-top">
+                  <div>
+                    <p class="bird-family">鸦科 · 鹊属</p>
+                    <h3 class="bird-name">喜鹊</h3>
+                    <p class="bird-english">EURASIAN MAGPIE</p>
+                  </div>
+
+                  <span class="record-code">NO. 006</span>
+                </div>
+
+                <p class="bird-description">
+                  黑白相间的羽毛十分醒目，翅膀和尾羽具有蓝绿色光泽。常在公园、林缘和居民区附近活动。
+                </p>
+              </div>
+
+              <div class="record-bottom">
+                <div class="bird-tags">
+                  <span class="bird-tag">城市环境</span>
+                  <span class="bird-tag">鸦科鸟类</span>
+                </div>
+
+                <a href="bird-detail.html?bird=magpie"
+                  class="detail-link">
+                  查看完整档案 <span>→</span>
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- 07 红胁蓝尾鸲 -->
+          <article class="bird-record"
+            data-category="forest"
+            data-search="红胁蓝尾鸲 Red-flanked Bluetail 鹟科 林地 灌木">
+
+            <div class="record-image">
+              <img src="img/红胁蓝尾鸲.jpg" alt="红胁蓝尾鸲">
+              <span class="record-index">07</span>
+            </div>
+
+            <div class="record-info">
+
+              <div>
+                <div class="record-top">
+                  <div>
+                    <p class="bird-family">鹟科 · 蓝尾鸲属</p>
+                    <h3 class="bird-name">红胁蓝尾鸲</h3>
+                    <p class="bird-english">RED-FLANKED BLUETAIL</p>
+                  </div>
+
+                  <span class="record-code">NO. 007</span>
+                </div>
+
+                <p class="bird-description">
+                  雄鸟上体呈蓝色，侧胁带有橙红色，雌鸟颜色相对朴素。常在林地和灌木环境中活动。
+                </p>
+              </div>
+
+              <div class="record-bottom">
+                <div class="bird-tags">
+                  <span class="bird-tag">林地环境</span>
+                  <span class="bird-tag">灌木活动</span>
+                </div>
+
+                <a href="bird-detail.html?bird=red-flanked-bluetail"
+                  class="detail-link">
+                  查看完整档案 <span>→</span>
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- 08 家燕 -->
+          <article class="bird-record"
+            data-category="city"
+            data-search="家燕 Barn Swallow 燕科 城市 飞行 昆虫">
+
+            <div class="record-image">
+              <img src="img/家燕.jpg" alt="家燕">
+              <span class="record-index">08</span>
+            </div>
+
+            <div class="record-info">
+
+              <div>
+                <div class="record-top">
+                  <div>
+                    <p class="bird-family">燕科 · 燕属</p>
+                    <h3 class="bird-name">家燕</h3>
+                    <p class="bird-english">BARN SWALLOW</p>
+                  </div>
+
+                  <span class="record-code">NO. 008</span>
+                </div>
+
+                <p class="bird-description">
+                  身体纤细，翅膀较长，尾羽呈明显的叉状。常在建筑物附近和开阔地带飞行捕食昆虫。
+                </p>
+              </div>
+
+              <div class="record-bottom">
+                <div class="bird-tags">
+                  <span class="bird-tag">城市环境</span>
+                  <span class="bird-tag">飞行捕食</span>
+                </div>
+
+                <a href="bird-detail.html?bird=barn-swallow"
+                  class="detail-link">
+                  查看完整档案 <span>→</span>
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- 09 红嘴鸥 -->
+          <article class="bird-record"
+            data-category="water"
+            data-search="红嘴鸥 Black-headed Gull 鸥科 水域 海岸 湖泊">
+
+            <div class="record-image">
+              <img src="img/红嘴鸥.jpg" alt="红嘴鸥">
+              <span class="record-index">09</span>
+            </div>
+
+            <div class="record-info">
+
+              <div>
+                <div class="record-top">
+                  <div>
+                    <p class="bird-family">鸥科 · 鸥属</p>
+                    <h3 class="bird-name">红嘴鸥</h3>
+                    <p class="bird-english">BLACK-HEADED GULL</p>
+                  </div>
+
+                  <span class="record-code">NO. 009</span>
+                </div>
+
+                <p class="bird-description">
+                  嘴和脚呈红色，冬季头部通常呈白色并带有耳斑。常见于海岸、湖泊及其他开阔水域。
+                </p>
+              </div>
+
+              <div class="record-bottom">
+                <div class="bird-tags">
+                  <span class="bird-tag">水域环境</span>
+                  <span class="bird-tag">滨海鸟类</span>
+                </div>
+
+                <a href="bird-detail.html?bird=black-headed-gull"
+                  class="detail-link">
+                  查看完整档案 <span>→</span>
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+        </div>
+
+
+        <!-- 无搜索结果 -->
+        <div class="empty-message" id="emptyMessage">
+          <div class="empty-symbol">⌕</div>
+          <p>暂未找到符合条件的鸟类档案。</p>
+        </div>
+
+
+        <!-- 分页 -->
+        <div class="pagination" id="pagination"></div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- 页脚 -->
+  <footer class="footer">
+
+    <div class="footer-content">
+
+      <div>
+        <div class="footer-logo">BIRDING</div>
+
+        <p class="footer-description">
+          发现天空中的邻居<br>
+          记录城市里的自然瞬间。
+        </p>
+      </div>
+
+      <div class="footer-nav">
+        <a href="index.html">首页</a>
+        <a href="birds.html">鸟类图鉴</a>
+        <a href="places.html">观鸟地点</a>
+        <a href="records.html">观测日志</a>
+        <a href="knowledge.html">鸟类知识</a>
+        <a href="my.html">我的</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 BIRDING · 城市鸟类观测记录网
+    </div>
+
+  </footer>
+
+
+  <!-- 搜索、筛选、分页 -->
+  <script src="js/birds.js"></script>
+
+<script src="js/read.js"></script>
+</body>
+</html>

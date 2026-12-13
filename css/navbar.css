@@ -1,0 +1,180 @@
+/* ==========================================================
+   公共导航栏 · 全站共用（首页 / 鸟类图鉴 / 鸟类档案 / 后续页面）
+   ----------------------------------------------------------
+   三个页面里的导航结构完全一致，只有 active 落在不同的链接上：
+
+     <header class="navbar">
+       <a href="index.html" class="logo">
+         <span class="logo-text">BIRDING</span>
+         <div class="logo-slot"><img src="img/开屏_transparent.png" alt="BIRDING"></div>
+       </a>
+       <nav>
+         <ul class="nav-links">
+           <li><a href="index.html" class="active">首页</a></li>
+           ...
+         </ul>
+       </nav>
+     </header>
+
+   改导航只需要改这一个文件 + 三页里那段同样的标签。
+   ========================================================== */
+
+/* ---------- 导航条本体 ---------- */
+.navbar {
+  height: 80px;
+  padding: 0 8% 0 3%; /* 上 右 下 左：右侧留白比左侧大，整条导航往左挪，最后一项不贴边 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: #f6f4ec;
+  border-bottom: 1px solid #e5e2d7;
+  position: sticky; /* 相对视口吸顶 */
+  top: 0;
+  z-index: 100;
+}
+
+/* ---------- logo：BIRDING 文字 + 开屏小鸟落点 ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #344c3b;
+  text-decoration: none;
+}
+
+.logo-text {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+/* 小鸟落点：首页开屏动画飞进这个格子；其它页面这里是静态小鸟 */
+.logo-slot {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0; /* 窄屏时别被 flex 压扁 */
+  margin-left: 5px;
+}
+
+.logo-slot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- 导航链接 ---------- */
+.navbar nav {
+  display: flex;
+  padding-right: 12px; /* 再往里收一点，最后一项离窗口边缘更远 */
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 30px); /* 窗口变窄时间距跟着收，保证六项都露出来 */
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: 14px;
+  color: #536455;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #578e5b;
+}
+
+/* 当前页：在文字下面加一条短横线 */
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  background-color: #578e5b;
+  transform: translateX(-50%);
+}
+
+/* ---------- 平板适配 ---------- */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 6% 0 3%;
+    gap: 16px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+}
+
+/* ---------- 手机适配 ---------- */
+@media (max-width: 600px) {
+  .navbar {
+    height: auto;
+    min-height: 70px;
+    padding: 14px 4%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo-text {
+    font-size: 20px;
+  }
+
+  .logo-slot {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* 窄屏不再横向滚动，放不下就换行，保证「我的」不会被推出屏幕 */
+  .nav-links {
+    width: 100%;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}
+
+
+/* ==========================================================
+   自定义滚动条（全站共用）
+   只改外观，不影响滚动功能；Chrome / Edge 用 -webkit- 系列，
+   Firefox 用 scrollbar-width / scrollbar-color
+   ========================================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #eceade; /* 滑轨用米色，和页面底色呼应 */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #9cae93; /* 滑块用浅绿 */
+  border: 2px solid #eceade; /* 留一圈缝，滑块显得更细 */
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #344c3b; /* 鼠标按住时变深绿 */
+}
+
+/* Firefox 的火狐写法 */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #9cae93 #eceade;
+}

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>观鸟地点 | BIRDING</title>
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/font/iconfont.css" />
+    <link rel="stylesheet" href="css/places.css" />
+  <link rel="stylesheet" href="css/read.css" />
+  </head>
+  <body>
+    <!-- 导航栏 -->
+    <header class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-text">BIRDING</span>
+        <div class="logo-slot">
+          <img src="img/开屏_transparent.png" alt="BIRDING" />
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="birds.html">鸟类图鉴</a></li>
+          <li><a href="places.html" class="active">观鸟地点</a></li>
+          <li><a href="records.html">观测日志</a></li>
+          <li><a href="knowledge.html">鸟类知识</a></li>
+          <li><a href="my.html">我的</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- 页面标题 -->
+    <main class="places-page">
+      <section class="page-heading">
+        <p class="english-title">BIRDING LOCATIONS</p>
+        <h1>寻找城市里的自然角落</h1>
+        <p class="heading-text">
+          从公园绿地到滨海湿地，发现身边适合观察鸟类的自然空间。
+        </p>
+        <div class="heading-line"></div>
+        <span class="heading-note">DALIAN · NATURE · BIRDS</span>
+      </section>
+
+      <!-- 分类筛选 -->
+      <section class="filter-section">
+        <div class="filter-title">
+          <span>探索观鸟地点</span>
+          <small>EXPLORE LOCATIONS</small>
+        </div>
+
+        <div class="filter-list">
+          <button class="filter-btn active" data-category="all">
+            全部地点
+          </button>
+          <button class="filter-btn" data-category="park">城市公园</button>
+          <button class="filter-btn" data-category="forest">森林湖泊</button>
+          <button class="filter-btn" data-category="coast">滨海区域</button>
+          <button class="filter-btn" data-category="migration">
+            候鸟迁徙地
+          </button>
+          <button class="filter-btn" data-category="reserve">自然保护区</button>
+        </div>
+      </section>
+
+      <!-- 地点数量 -->
+      <div class="result-info">
+        <span>LOCATION COLLECTION</span>
+        <p>共 <strong id="location-count">5</strong> 个地点</p>
+      </div>
+
+      <!-- 地点卡片 -->
+
+      <section class="location-grid" id="location-grid">
+        <!-- 01 劳动公园 -->
+        <article class="location-card large-card" data-category="park">
+          <div class="location-image image-park">
+            <img src="img/劳动公园.jpg" alt="劳动公园" />
+            <span class="image-label">URBAN PARK</span>
+            <span class="image-number">01</span>
+          </div>
+
+          <div class="location-content">
+            <div class="location-meta">
+              <span>城市公园</span>
+              <span>·</span>
+              <span>中山区</span>
+            </div>
+
+            <h2>劳动公园</h2>
+            <p class="location-desc">
+              位于城市中心的公共绿地，树木、草坪与园林环境为城市鸟类提供了活动空间。
+            </p>
+
+            <div class="bird-tags">
+              <span>喜鹊</span>
+              <span>白头鹎</span>
+              <span>树麻雀</span>
+            </div>
+
+            <button class="detail-btn">观测提示 <span>＋</span></button>
+
+            <div class="location-extra">
+              <p>
+                观察建议：可以留意树木枝头、草坪边缘以及林间空地。
+                劳动公园已有多种鸟类观测记录，适合初学者进行城市鸟类观察。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 西郊国家森林公园 -->
+        <article class="location-card" data-category="forest">
+          <div class="location-image image-garden">
+            <img src="img/大连西郊国家森林公园.jpg" alt="大连西郊国家森林公园" />
+            <span class="image-label">FOREST & LAKE</span>
+            <span class="image-number">02</span>
+          </div>
+
+          <div class="location-content">
+            <div class="location-meta">
+              <span>森林湖泊</span>
+              <span>·</span>
+              <span>甘井子区</span>
+            </div>
+
+            <h2>大连西郊国家森林公园</h2>
+            <p class="location-desc">
+              森林、湖泊与湿地景观相结合，形成多样的自然环境。
+            </p>
+
+            <div class="bird-tags">
+              <span>林地鸟类</span>
+              <span>水鸟</span>
+            </div>
+
+            <button class="detail-btn">观测提示 <span>＋</span></button>
+
+            <div class="location-extra">
+              <p>
+                观察建议：可以关注林缘、湖岸及湿地周围的鸟类活动。
+                观察时尽量沿开放步道行走，不进入湿地核心区域。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 星海湾 -->
+        <article class="location-card" data-category="coast">
+          <div class="location-image image-coast">
+            <img src="img/星海湾海滨区域.jpg" alt="星海湾海滨区域" />
+            <span class="image-label">COASTAL AREA</span>
+            <span class="image-number">03</span>
+          </div>
+
+          <div class="location-content">
+            <div class="location-meta">
+              <span>滨海区域</span>
+              <span>·</span>
+              <span>沙河口区</span>
+            </div>
+
+            <h2>星海湾海滨区域</h2>
+            <p class="location-desc">
+              开阔的海岸与海面环境，可以观察岸边及海面附近的鸟类。
+            </p>
+
+            <div class="bird-tags">
+              <span>红嘴鸥</span>
+              <span>海鸟</span>
+            </div>
+
+            <button class="detail-btn">观测提示 <span>＋</span></button>
+
+            <div class="location-extra">
+              <p>
+                观察建议：可以留意海面、岸线和礁石附近的鸟类。
+                拍摄时保持距离，不投喂或追赶鸟群。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 蛇岛老铁山 -->
+        <article class="location-card" data-category="migration">
+          <div class="location-image image-river">
+            <img src="img/蛇岛老铁山.jpg" alt="蛇岛老铁山" />
+            <span class="image-label">MIGRATION CORRIDOR</span>
+            <span class="image-number">04</span>
+          </div>
+
+          <div class="location-content">
+            <div class="location-meta">
+              <span>候鸟迁徙地</span>
+              <span>·</span>
+              <span>旅顺口区</span>
+            </div>
+
+            <h2>蛇岛老铁山</h2>
+            <p class="location-desc">
+              位于辽东半岛南端，是候鸟迁徙过程中的重要停歇与过境区域。
+            </p>
+
+            <div class="bird-tags">
+              <span>猛禽</span>
+              <span>迁徙候鸟</span>
+            </div>
+
+            <button class="detail-btn">观测提示 <span>＋</span></button>
+
+            <div class="location-extra">
+              <p>
+                观察建议：秋季是观察猛禽迁徙的适宜时段。
+                建议提前了解保护区开放规定，在允许观测的区域进行活动。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 城山头 -->
+        <article class="location-card" data-category="reserve">
+          <div class="location-image image-seaside">
+            <img src="img/城山头海滨地貌自然保护区.jpg" alt="城山头海滨地貌自然保护区" />
+            <span class="image-label">COASTAL RESERVE</span>
+            <span class="image-number">05</span>
+          </div>
+
+          <div class="location-content">
+            <div class="location-meta">
+              <span>自然保护区</span>
+              <span>·</span>
+              <span>金州区</span>
+            </div>
+
+            <h2>城山头海滨地貌自然保护区</h2>
+            <p class="location-desc">
+              以海滨地貌和沿海生态环境为特色，是多种野生鸟类的重要栖息区域。
+            </p>
+
+            <div class="bird-tags">
+              <span>黄嘴白鹭</span>
+              <span>海鸬鹚</span>
+              <span>游隼</span>
+            </div>
+
+            <button class="detail-btn">观测提示 <span>＋</span></button>
+
+            <div class="location-extra">
+              <p>
+                观察建议：注意保护区管理规定，不擅自进入限制区域。
+                观察野生鸟类时保持安静，避免靠近鸟类繁殖和栖息地点。
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 分页：首页 / 上一页 / 页码 / 下一页 / 末页 -->
+      <div class="pagination" id="pagination"></div>
+
+      <!-- 空状态 -->
+      <div class="empty-message" id="empty-message">
+        暂时没有找到符合条件的地点。
+      </div>
+
+      <!-- 页面底部提示 -->
+      <section class="bottom-note">
+        <span class="note-icon iconfont icon-guancha"></span>
+        <div>
+          <h3>让观察保持温柔</h3>
+          <p>不惊扰、不捕捉、不破坏。给野生鸟类留下自由活动的空间。</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-logo">BIRDING</div>
+        <p>发现天空中的邻居，记录城市里的自然。</p>
+      </div>
+      <div class="footer-bottom">© 2026 BIRDING · 城市鸟类观测记录网</div>
+    </footer>
+
+    <script src="js/places.js"></script>
+  <script src="js/read.js"></script>
+  </body>
+</html>

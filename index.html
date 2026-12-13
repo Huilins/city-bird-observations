@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="img/开屏_transparent.png" />
+    <title>城市鸟类观测记录网</title>
+    <!-- 字体图标 -->
+    <link rel="stylesheet" href="css/font/iconfont.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/read.css" />
+  </head>
+  <body>
+    <section class="hero" id="hero">
+      <h2>发现天空中的邻居</h2>
+      <p>从一只鸟开始，重新发现自然</p>
+      <button id="startBtn">开始探索</button>
+    </section>
+
+    <div class="bird" id="bird">
+      <img src="img/开屏_transparent.png" alt="小鸟" />
+    </div>
+    <!--正式首页-->
+    <header class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-text">BIRDING</span>
+        <div class="logo-slot"></div>
+        <!-- 小鸟落点：开屏动画结束后小鸟飞到这里 -->
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">首页</a></li>
+          <li><a href="birds.html">鸟类图鉴</a></li>
+          <li><a href="places.html">观鸟地点</a></li>
+          <li><a href="records.html">观测日志</a></li>
+          <li><a href="knowledge.html">鸟类知识</a></li>
+          <li><a href="my.html">我的</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="intro">
+        <div class="wrap">
+          <h1>城市鸟类观测记录网</h1>
+          <p>A little Journey into the Bird World.</p>
+          <p>发现身边的鸟类，记录每一次与自然的相遇</p>
+        </div>
+      </div>
+      <!-- 每日推荐 -->
+      <section class="recommend">
+        <div class="recommend-carousel">
+          <!-- 第一张：树麻雀 -->
+          <div class="recommend-slide active">
+            <div class="recommend-img">
+              <img src="img/树麻雀.jpg" alt="树麻雀" />
+            </div>
+
+            <div class="recommend-text">
+              <p class="english-name">EURASIAN TREE SPARROW</p>
+              <h2>树麻雀</h2>
+              <p>一种常见于城市和乡村的鸟类，常常在屋檐、树枝间活动。</p>
+              <a class="more-btn" href="bird-detail.html?bird=shumaque"
+                ><span class="iconfont icon-lejie"></span>了解更多
+                <span>›</span></a
+              >
+            </div>
+          </div>
+
+          <!-- 第二张：乌鸫 -->
+          <div class="recommend-slide">
+            <div class="recommend-img">
+              <img src="img/乌鸫.jpg" alt="乌鸫" />
+            </div>
+
+            <div class="recommend-text">
+              <p class="english-name">CHINESE BLACKBIRD</p>
+              <h2>乌鸫</h2>
+              <p>通体黑羽，常在草坪上蹦跳觅食，鸣声婉转多变。</p>
+              <a class="more-btn" href="bird-detail.html?bird=wudong"
+                ><span class="iconfont icon-lejie"></span>了解更多
+                <span>›</span></a
+              >
+            </div>
+          </div>
+
+          <!-- 第三张：珠颈斑鸠 -->
+          <div class="recommend-slide">
+            <div class="recommend-img">
+              <img src="img/珠颈斑鸠.jpg" alt="珠颈斑鸠" />
+            </div>
+
+            <div class="recommend-text">
+              <p class="english-name">SPOTTED DOVE</p>
+              <h2>珠颈斑鸠</h2>
+              <p>颈部有黑白斑点，常在小区草地散步，叫声低沉。</p>
+              <a class="more-btn" href="bird-detail.html?bird=zhujingbanjiu"
+                ><span class="iconfont icon-lejie"></span>了解更多
+                <span>›</span></a
+              >
+            </div>
+          </div>
+
+          <!-- 左右切换按钮 -->
+          <button class="carousel-btn prev" type="button" aria-label="上一张">
+            &#10094;
+          </button>
+          <button class="carousel-btn next" type="button" aria-label="下一张">
+            &#10095;
+          </button>
+
+          <!-- 底部圆点 -->
+          <div class="carousel-dots">
+            <button
+              class="dot active"
+              type="button"
+              aria-label="第1张"
+            ></button>
+            <button class="dot" type="button" aria-label="第2张"></button>
+            <button class="dot" type="button" aria-label="第3张"></button>
+          </div>
+        </div>
+      </section>
+      <!-- 鸟类图鉴 -->
+      <section class="bird-gallery">
+        <div class="section-title">
+          <p>BIRD ENCYCLOPEDIA</p>
+          <h2>城市鸟类图鉴</h2>
+          <span>探索身边常见的鸟类，认识它们的生活</span>
+        </div>
+
+        <div class="bird-list">
+          <a class="bird-card" href="bird-detail.html?bird=bailu">
+            <div class="bird-picture">
+              <span class="card-tag">常见</span>
+              <img src="img/白鹭.avif" alt="白鹭" />
+            </div>
+            <div class="bird-info">
+              <h3>白鹭</h3>
+              <p>通体雪白，常在浅水边踱步觅食</p>
+              <span>EGRETTA GARZETTA</span>
+            </div>
+          </a>
+
+          <a class="bird-card" href="bird-detail.html?bird=baitoubei">
+            <div class="bird-picture">
+              <span class="card-tag">留鸟</span>
+              <img src="img/白头鹎.jpg" alt="白头鹎" />
+            </div>
+            <div class="bird-info">
+              <h3>白头鹎(bēi)</h3>
+              <p>头顶白色羽毛，鸣声清脆</p>
+              <span>PYCNONOTUS SINENSIS</span>
+            </div>
+          </a>
+
+          <a class="bird-card" href="bird-detail.html?bird=xique">
+            <div class="bird-picture">
+              <span class="card-tag">常见</span>
+              <img src="img/喜鹊.jpg" alt="喜鹊" />
+            </div>
+            <div class="bird-info">
+              <h3>喜鹊</h3>
+              <p>黑白相间，尾羽修长</p>
+              <span>PICA SERICA</span>
+            </div>
+          </a>
+
+          <!-- 第四张：红胁蓝尾鸲 -->
+          <a class="bird-card" href="bird-detail.html?bird=hongxielanwei">
+            <div class="bird-picture">
+              <span class="card-tag">迁徙季</span>
+              <img src="img/红胁蓝尾鸲.jpg" alt="红胁蓝尾鸲" />
+            </div>
+            <div class="bird-info">
+              <h3>红胁蓝尾鸲</h3>
+              <p>上体蓝色，两胁橙红，尾羽蓝色</p>
+              <span>TARSIGER CYANURUS</span>
+            </div>
+          </a>
+
+          <!-- 第五张：家燕 -->
+          <a class="bird-card" href="bird-detail.html?bird=jiayan">
+            <div class="bird-picture">
+              <span class="card-tag">夏候鸟</span>
+              <img src="img/家燕.jpg" alt="家燕" />
+            </div>
+            <div class="bird-info">
+              <h3>家燕</h3>
+              <p>体型轻巧，尾羽分叉，常在空中捕食飞虫</p>
+              <span>HIRUNDO RUSTICA</span>
+            </div>
+          </a>
+
+          <!-- 第六张：红嘴鸥 -->
+          <a class="bird-card" href="bird-detail.html?bird=hongzuikou">
+            <div class="bird-picture">
+              <span class="card-tag">冬候鸟</span>
+              <img src="img/红嘴鸥.jpg" alt="红嘴鸥" />
+            </div>
+            <div class="bird-info">
+              <h3>红嘴鸥</h3>
+              <p>嘴和脚呈红色，常在湖泊、河流及海岸附近活动</p>
+              <span>CHROICOCEPHALUS RIDIBUNDUS</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 城市里的观鸟地点 -->
+      <section class="bird-stats">
+        <div class="section-title">
+          <p>WHERE TO FIND BIRDS</p>
+          <h2>城市里的观鸟地点</h2>
+          <span>从城市公园到滨水岸线，发现鸟类生活的不同角落</span>
+        </div>
+        <div class="habitat-list">
+          <article class="habitat-card">
+            <div class="habitat-number">01 / GREEN SPACE</div>
+            <h3>公园绿地</h3>
+            <p>树木、草地和灌木为多种城市鸟类提供觅食与栖息空间。</p>
+            <span class="habitat-place">劳动公园 · 植物园</span>
+          </article>
+
+          <article class="habitat-card">
+            <div class="habitat-number">02 / WATERFRONT</div>
+            <h3>湖泊岸线</h3>
+            <p>水域及浅滩常能观察到鸥类、鹭类等水鸟。</p>
+            <span class="habitat-place">星海湾 · 马栏河沿岸</span>
+          </article>
+
+          <article class="habitat-card">
+            <div class="habitat-number">03 / NEIGHBORHOOD</div>
+            <h3>城市社区</h3>
+            <p>小区树木、绿化带和屋檐附近，也生活着许多常见鸟类。</p>
+            <span class="habitat-place">校园 · 居民区</span>
+          </article>
+        </div>
+
+        <p class="more-wrap">
+          <a class="more-btn" href="places.html">
+            <span class="iconfont icon-didian"></span>探索观鸟地点
+            <span>›</span>
+          </a>
+        </p>
+      </section>
+      <!-- 城市观鸟指南 -->
+      <section class="bird-guide">
+        <div class="section-title">
+          <p>BIRD WATCHING GUIDE</p>
+          <h2>城市观鸟指南</h2>
+          <span>放慢脚步，用心观察身边的自然</span>
+        </div>
+
+        <div class="guide-list">
+          <!-- 卡片一 -->
+          <article class="guide-card">
+            <div class="guide-number">
+              <span class="guide-num">01</span>
+            </div>
+            <h3>观鸟前的准备</h3>
+            <p>
+              选择合适的观鸟地点，准备望远镜、 相机或记录本。穿着舒适的衣物，
+              提前了解当地常见鸟类。
+            </p>
+            <span class="guide-tag">BEFORE WATCHING</span>
+          </article>
+
+          <!-- 卡片二 -->
+          <article class="guide-card">
+            <div class="guide-number">
+              <span class="guide-num">02</span>
+            </div>
+            <h3>文明观鸟礼仪</h3>
+            <p>
+              保持适当距离，不追逐、不惊扰鸟类， 不破坏鸟类栖息环境，
+              共同维护城市自然生态。
+            </p>
+            <span class="guide-tag">BIRDING ETHICS</span>
+          </article>
+
+          <!-- 卡片三 -->
+          <article class="guide-card">
+            <div class="guide-number">
+              <span class="guide-num">03</span>
+            </div>
+            <h3>记录自然瞬间</h3>
+            <p>
+              观察并记录鸟类的外形、行为、 活动地点与时间，让每一次偶然相遇
+              都成为有价值的自然记录。
+            </p>
+            <span class="guide-tag">OBSERVATION</span>
+          </article>
+        </div>
+        <p class="more-wrap">
+          <a class="more-btn" href="knowledge.html"
+            ><span class="iconfont icon-zhishi"></span> 了解鸟类知识
+            <span>›</span></a
+          >
+        </p>
+      </section>
+      <!-- 鸟类影像 -->
+      <section class="video-section">
+        <div class="section-title">
+          <h2>鸟类影像</h2>
+          <p>用影像记录城市鸟类的自然瞬间</p>
+        </div>
+
+        <div class="video-container">
+          <video controls poster="img/白头鹎.jpg">
+            <source src="video/鹎鸟视频_1080p.webm" type="video/webm" />
+            您的浏览器不支持 HTML5 视频播放。
+          </video>
+        </div>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-about">
+          <h3>BIRDING</h3>
+          <p>发现身边的鸟类，记录每一次与自然的相遇。</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>快速导航</h3>
+          <a href="index.html">首页</a>
+          <a href="birds.html">鸟类图鉴</a>
+          <a href="places.html">观鸟地点</a>
+          <a href="records.html">观测日志</a>
+          <a href="knowledge.html">鸟类知识</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 城市鸟类观测记录网</p>
+        <p>用心观察自然，尊重每一个生命。</p>
+      </div>
+    </footer>
+
+    <!-- 返回顶部按钮（固定定位） -->
+    <button
+      class="back-to-top"
+      id="backTop"
+      type="button"
+      aria-label="返回顶部"
+    >
+      <span class="iconfont icon-xiangshang" aria-hidden="true"></span>
+    </button>
+
+    <script src="js/main.js"></script>
+    <script src="js/read.js"></script>
+  </body>
+</html>

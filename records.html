@@ -1,0 +1,229 @@
+<!doctype html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>观测日志 | BIRDING</title>
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/records.css" />
+    <link rel="stylesheet" href="css/font/iconfont.css" />
+  <link rel="stylesheet" href="css/read.css" />
+  </head>
+  <body>
+    <!-- 导航栏 -->
+    <header class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-text">BIRDING</span>
+        <div class="logo-slot">
+          <img src="img/开屏_transparent.png" alt="BIRDING" />
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="birds.html">鸟类图鉴</a></li>
+          <li><a href="places.html">观鸟地点</a></li>
+          <li><a href="records.html" class="active">观测日志</a></li>
+          <li><a href="knowledge.html">鸟类知识</a></li>
+          <li><a href="my.html">我的</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="records-page">
+      <!-- 页面标题 -->
+      <section class="page-heading">
+        <p class="english-title">BIRDING JOURNAL</p>
+        <h1>记录每一次自然相遇</h1>
+        <p>留下观察的时间、地点与发现，让每一次与鸟类的相遇都有迹可循。</p>
+        <div class="heading-line"></div>
+      </section>
+
+      <!-- 记录统计 -->
+      <section class="record-summary">
+        <div class="summary-item">
+          <span class="summary-number" id="total-records">0</span>
+          <span class="summary-label">观测记录</span>
+        </div>
+
+        <div class="summary-item">
+          <span class="summary-number" id="total-birds">0</span>
+          <span class="summary-label">观察数量</span>
+        </div>
+
+        <div class="summary-item">
+          <span class="summary-number" id="total-places">0</span>
+          <span class="summary-label">观测地点</span>
+        </div>
+      </section>
+
+      <!-- 记录主体 -->
+      <section class="record-layout">
+        <!-- 左侧：新增记录 -->
+        <div class="record-form-panel">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <div>
+              <h2>添加观测记录</h2>
+              <p>ADD A NEW RECORD</p>
+            </div>
+          </div>
+
+          <form id="record-form">
+            <div class="form-group">
+              <label for="record-date">观测日期 <span>*</span></label>
+              <input type="date" id="record-date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="record-place">观测地点 <span>*</span></label>
+              <select id="record-place" required>
+                <option value="">请选择观测地点</option>
+                <option value="劳动公园">劳动公园</option>
+                <option value="大连西郊国家森林公园">
+                  大连西郊国家森林公园
+                </option>
+                <option value="星海湾海滨区域">星海湾海滨区域</option>
+                <option value="蛇岛老铁山">蛇岛老铁山</option>
+                <option value="城山头海滨地貌自然保护区">
+                  城山头海滨地貌自然保护区
+                </option>
+                <option value="其他地点">其他地点</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="record-bird">观察鸟类 <span>*</span></label>
+              <input
+                type="text"
+                id="record-bird"
+                placeholder="例如：树麻雀、白鹭"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="record-count">观察数量</label>
+                <input type="number" id="record-count" min="1" value="1" />
+              </div>
+
+              <div class="form-group">
+                <label for="record-weather">天气情况</label>
+                <select id="record-weather">
+                  <option value="晴天">晴天</option>
+                  <option value="多云">多云</option>
+                  <option value="阴天">阴天</option>
+                  <option value="小雨">小雨</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="record-note">观察笔记</label>
+              <textarea
+                id="record-note"
+                rows="5"
+                placeholder="记录鸟类的外形、行为，或者当时的自然环境……"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              保存这次观察 <span>→</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- 右侧：观测日志 -->
+        <div class="record-list-panel">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <div>
+              <h2>我的观测日志</h2>
+              <p>MY OBSERVATION JOURNAL</p>
+            </div>
+          </div>
+
+          <div class="record-filter">
+            <label for="record-filter">记录排序</label>
+            <select id="record-filter">
+              <option value="newest">最新记录</option>
+              <option value="oldest">最早记录</option>
+            </select>
+          </div>
+
+          <div class="timeline" id="record-list">
+            <div class="empty-record">
+              <span>✳</span>
+              <p>还没有观测记录</p>
+              <small>添加你的第一次自然观察吧。</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 观察者交流区 -->
+      <section class="community-section">
+        <div class="community-heading">
+          <div>
+            <p class="english-title">BIRDERS COMMUNITY</p>
+            <h2>观察者交流区</h2>
+            <p class="community-intro">
+              分享观鸟时的发现，也听听其他观察者的自然故事。
+            </p>
+          </div>
+        </div>
+
+        <div class="comment-panel">
+          <form id="comment-form" class="comment-form">
+            <div class="comment-inputs">
+              <textarea
+                id="comment-content"
+                rows="3"
+                placeholder="分享你的观鸟经历、发现或想交流的问题……"
+                maxlength="300"
+                required
+              ></textarea>
+            </div>
+
+            <div class="comment-submit">
+              <span>最多输入 300 字</span>
+              <button type="submit">发布留言 →</button>
+            </div>
+          </form>
+
+          <div class="comment-list" id="comment-list">
+            <div class="empty-comment">
+              还没有留言，来分享你的第一次观察吧。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 文明观鸟提示 -->
+      <section class="record-note">
+        <span class="iconfont icon-jilu"></span>
+        <div>
+          <h3>让记录成为保护自然的一部分</h3>
+          <p>观察时保持适当距离，不追逐、不惊扰、不破坏鸟类的自然栖息环境。</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-logo">BIRDING</div>
+        <p>发现天空中的邻居，记录城市里的自然。</p>
+      </div>
+
+      <div class="footer-bottom">© 2026 BIRDING · 城市鸟类观测记录网</div>
+    </footer>
+
+    <script src="js/records.js"></script>
+  <script src="js/read.js"></script>
+  </body>
+</html>

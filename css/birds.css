@@ -1,0 +1,738 @@
+/* ==========================================================
+   鸟类图鉴页样式（birds.html）
+   导航栏样式已移到 css/navbar.css，三页共用
+   ========================================================== */
+
+/* ===== 全局设置 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cream: #f6f4ec;
+  --green: #344c3b;
+  --light-green: #858c7c;
+  --bright-green: #578e5b;
+  --pale-green: #eaece4;
+  --line: #dedfd5;
+  --text: #414940;
+  --gray: #858981;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* ===== 页面标题 ===== */
+.page-header {
+  padding: 65px 7% 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: #9a9e94;
+  margin-bottom: 32px;
+}
+
+.breadcrumb span {
+  color: var(--bright-green);
+  margin: 0 8px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+}
+
+.english-title {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: var(--bright-green);
+  margin-bottom: 12px;
+}
+
+.page-header h1 {
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.header-description {
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.header-side {
+  text-align: right;
+  padding-bottom: 5px;
+}
+
+.header-side strong {
+  display: block;
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: normal;
+}
+
+.header-side span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #9a9e94;
+}
+
+/* ===== 主要内容 ===== */
+.main-container {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 50px 25px 90px;
+}
+
+/* ===== 搜索区域 ===== */
+.search-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 38px;
+}
+
+.search-title h2 {
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--green);
+  letter-spacing: 2px;
+}
+
+.search-title p {
+  color: #999e93;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.search-box {
+  width: 330px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid #d8ddd3;
+  background: #faf9f4;
+  transition: border-color 0.3s;
+}
+
+.search-box:focus-within {
+  border-color: var(--bright-green);
+}
+
+.search-icon {
+  color: var(--bright-green);
+  font-size: 19px;
+  margin-right: 10px;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--green);
+  font-size: 13px;
+}
+
+.search-box input::placeholder {
+  color: #a3a69d;
+}
+
+/* ===== 图鉴主体布局 ===== */
+.archive-layout {
+  display: grid;
+  grid-template-columns: 205px 1fr;
+  gap: 42px;
+  align-items: start;
+}
+
+/* ===== 左侧筛选栏 ===== */
+.filter-sidebar {
+  border-top: 2px solid var(--green);
+  padding-top: 20px;
+}
+
+.filter-group {
+  margin-bottom: 33px;
+}
+
+.filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.filter-heading span {
+  font-family: Georgia, serif;
+  font-size: 11px;
+  color: #a3a99d;
+  letter-spacing: 1px;
+}
+
+.filter-list {
+  list-style: none;
+}
+
+.filter-list li {
+  margin-bottom: 5px;
+}
+
+.filter-btn {
+  width: 100%;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  color: #7e867b;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.filter-btn:hover {
+  color: var(--bright-green);
+  padding-left: 15px;
+}
+
+.filter-btn.active {
+  color: var(--green);
+  background: #e9ece4;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* 相邻兄弟选择器（+）：列表里第二个及以后的筛选项，与上一项之间留一点间距 */
+.filter-list li + li {
+  margin-top: 2px;
+}
+
+/* 属性选择器：data-category="all" 的「全部鸟类」按钮，右侧计数用亮绿色强调 */
+.filter-btn[data-category="all"] .filter-number {
+  color: var(--bright-green);
+}
+
+.filter-number {
+  font-family: Georgia, serif;
+  font-size: 11px;
+  color: #a5aa9f;
+}
+
+.sidebar-note {
+  position: relative;
+  margin-top: 45px;
+  padding: 24px 15px 18px;
+  background: #e9ece4;
+  border-radius: 4px;
+}
+
+/* 伪元素 + 定位：标题上方一小段 28px 的短线，代替原来的左侧竖条 */
+.sidebar-note::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  width: 28px;
+  height: 2px;
+  background: #a8b69a;
+}
+
+.sidebar-note h3 {
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.sidebar-note p {
+  font-size: 12px;
+  color: #858c7c;
+  line-height: 1.9;
+}
+
+/* ===== 右侧档案列表 ===== */
+.archive-content {
+  min-width: 0;
+}
+
+.archive-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0 15px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 5px;
+}
+
+.archive-toolbar p {
+  font-size: 13px;
+  color: #8a9085;
+}
+
+.archive-toolbar strong {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.sort-label {
+  color: #92988e;
+  font-size: 12px;
+}
+
+/* ===== 单个鸟类档案 ===== */
+.bird-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bird-record {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 27px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s;
+}
+
+.bird-record:hover {
+  background: rgba(234, 236, 228, 0.45);
+}
+
+.record-image {
+  width: 210px;
+  height: 160px;
+  overflow: hidden;
+  background: #e4e8df;
+  position: relative;
+}
+
+.record-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.bird-record:hover .record-image img {
+  transform: scale(1.06);
+}
+
+.record-index {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 3px 9px;
+  background: rgba(52, 76, 59, 0.78);
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 2px 5px 2px 0;
+}
+
+.record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.bird-family {
+  font-size: 12px;
+  color: var(--bright-green);
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.bird-name {
+  color: var(--green);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.bird-english {
+  color: #9a9f95;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+.record-code {
+  color: #b0b4aa;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.bird-description {
+  margin-top: 12px;
+  color: #858981;
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 590px;
+}
+
+.record-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  gap: 15px;
+}
+
+.bird-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bird-tag {
+  padding: 3px 10px;
+  background: #e9ece4;
+  color: #788574;
+  font-size: 11px;
+}
+
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: all 0.3s;
+}
+
+.detail-link span {
+  color: var(--bright-green);
+  font-size: 18px;
+}
+
+.detail-link:hover {
+  color: var(--bright-green);
+  gap: 15px;
+}
+
+/* ===== 无搜索结果 ===== */
+.empty-message {
+  display: none;
+  padding: 80px 20px;
+  text-align: center;
+  color: #92988e;
+}
+
+.empty-symbol {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: #a8b69a;
+  margin-bottom: 10px;
+}
+
+.empty-message p {
+  font-size: 14px;
+}
+
+/* ===== 分页 ===== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 40px;
+}
+
+.page-btn {
+  min-width: 35px;
+  height: 35px;
+  padding: 0 9px;
+  border: 1px solid #d9ddd3;
+  background: transparent;
+  color: #7c8579;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.page-btn:hover,
+.page-btn.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ===== 页脚 ===== */
+.footer {
+  background: var(--green);
+  color: #dce2d8;
+  padding: 45px 7% 22px;
+}
+
+.footer-content {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-logo {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.footer-description {
+  color: #b5c1b3;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 23px;
+  font-size: 13px;
+  color: #c2cbbf;
+}
+
+.footer-nav a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  max-width: 1180px;
+  margin: 30px auto 0;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+  color: #aeb9aa;
+  font-size: 11px;
+}
+
+/* ===== 平板适配 ===== */
+@media (max-width: 900px) {
+.archive-layout {
+    grid-template-columns: 165px 1fr;
+    gap: 25px;
+  }
+
+  .bird-record {
+    grid-template-columns: 175px 1fr;
+    gap: 18px;
+  }
+
+  .record-image {
+    width: 175px;
+    height: 150px;
+  }
+
+  .bird-description {
+    font-size: 12px;
+  }
+}
+
+/* ===== 手机适配 ===== */
+@media (max-width: 600px) {
+.page-header {
+    padding: 40px 5% 35px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 22px;
+  }
+
+  .header-content {
+    align-items: flex-start;
+  }
+
+  .page-header h1 {
+    font-size: 29px;
+    letter-spacing: 3px;
+  }
+
+  .header-description {
+    font-size: 12px;
+  }
+
+  .header-side {
+    display: none;
+  }
+
+  .main-container {
+    padding: 35px 5% 60px;
+  }
+
+  .search-area {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .archive-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .filter-sidebar {
+    width: 100%;
+    padding-top: 15px;
+  }
+
+  .filter-group {
+    margin-bottom: 15px;
+  }
+
+  .filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .filter-list li {
+    margin: 0;
+  }
+
+  .filter-btn {
+    width: auto;
+    padding: 7px 12px;
+    border: 1px solid #dce0d6;
+  }
+
+  .filter-btn.active {
+    border: 1px solid var(--bright-green);
+  }
+
+  .filter-number {
+    display: none;
+  }
+
+  .sidebar-note {
+    display: none;
+  }
+
+  .archive-content {
+    width: 100%;
+  }
+
+  .bird-record {
+    grid-template-columns: 115px 1fr;
+    gap: 13px;
+    padding: 19px 0;
+  }
+
+  .record-image {
+    width: 115px;
+    height: 125px;
+  }
+
+  .record-index {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+
+  .bird-name {
+    font-size: 18px;
+  }
+
+  .bird-english {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .bird-family {
+    font-size: 10px;
+  }
+
+  .record-code {
+    display: none;
+  }
+
+  .bird-description {
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 8px;
+  }
+
+  .record-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .bird-tags {
+    gap: 5px;
+  }
+
+  .bird-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+
+  .detail-link {
+    font-size: 11px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .footer-nav {
+    gap: 14px;
+  }
+}
+  

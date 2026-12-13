@@ -1,0 +1,346 @@
+
+/* ---------- 页面基础 ---------- */
+body {
+  margin: 0;
+  background-color: #f6f4ec;
+  color: #344c3b;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+.my-container {
+  width: 86%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 55px 0 80px;
+}
+
+/* ---------- 页面标题 ---------- */
+.page-heading {
+  margin-bottom: 38px;
+}
+
+.english-title {
+  color: #858c7c;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.page-heading h1 {
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+
+.page-heading > p:last-child {
+  color: #858c7c;
+  font-size: 14px;
+}
+
+/* ---------- 主要布局 ---------- */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* ---------- 左侧个人资料卡 ---------- */
+.profile-card {
+  background-color: #fffefa;
+  border: 1px solid #e5e2d7;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.profile-cover {
+  height: 125px;
+  background: linear-gradient(135deg, #a8b69a, #578e5b);
+}
+
+.profile-content {
+  padding: 0 28px 30px;
+}
+
+.avatar-box {
+  width: 112px;
+  height: 112px;
+  margin: -56px auto 18px;
+  border-radius: 50%;
+  border: 5px solid #fffefa;
+  background-color: #eae6d9;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+#default-avatar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 43px;
+}
+
+/* 默认头像图片：盖过 .avatar-box img 的 display:none */
+#default-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-content h2 {
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+
+.profile-label {
+  color: #858c7c;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.profile-divider {
+  height: 1px;
+  background-color: #e5e2d7;
+  margin: 24px 0;
+}
+
+.preview-bio {
+  color: #6d796e;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 50px;
+  word-break: break-word;
+}
+
+.profile-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 25px;
+  padding: 12px;
+  background-color: #f0eee4;
+  border-radius: 6px;
+  color: #71816f;
+  font-size: 12px;
+}
+
+.profile-tip p {
+  margin: 0;
+}
+
+/* ---------- 右侧编辑区域 ---------- */
+.edit-card {
+  background-color: #fffefa;
+  border: 1px solid #e5e2d7;
+  border-radius: 12px;
+  padding: 32px 36px;
+}
+
+.edit-heading {
+  margin-bottom: 30px;
+}
+
+.edit-heading h2 {
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.edit-heading p {
+  color: #858c7c;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ---------- 表单 ---------- */
+.form-group {
+  margin-bottom: 27px;
+}
+
+.form-group > label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 13px;
+}
+
+.avatar-upload {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.upload-preview {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-color: #eae6d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+#form-default-avatar {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-size: 32px;
+}
+
+/* 默认头像图片：盖过 .upload-preview img 的 display:none */
+#form-default-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upload-info p {
+  color: #858c7c;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+#avatar-input {
+  display: none;
+}
+
+.upload-btn {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid #a8b69a;
+  border-radius: 5px;
+  color: #536455;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.upload-btn:hover {
+  background-color: #eae6d9;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #deded2;
+  border-radius: 6px;
+  background-color: #fffefa;
+  color: #344c3b;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #578e5b;
+}
+
+.form-group textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.input-tip {
+  text-align: right;
+  color: #a0a494;
+  font-size: 11px;
+  margin: 8px 0 0;
+}
+
+/* ---------- 保存按钮 ---------- */
+.form-actions {
+  margin-top: 30px;
+}
+
+.save-btn {
+  padding: 12px 35px;
+  border: none;
+  border-radius: 5px;
+  background-color: #344c3b;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.save-btn:hover {
+  background-color: #578e5b;
+}
+
+.save-message {
+  min-height: 18px;
+  color: #578e5b;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+/* ---------- 页脚 ---------- */
+.my-footer {
+  padding: 25px 5%;
+  border-top: 1px solid #e5e2d7;
+  text-align: center;
+  color: #858c7c;
+  font-size: 12px;
+}
+
+/* ---------- 平板适配 ---------- */
+@media (max-width: 900px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+/* ---------- 手机适配 ---------- */
+@media (max-width: 600px) {
+  .my-container {
+    width: 90%;
+    padding-top: 35px;
+  }
+
+  .page-heading h1 {
+    font-size: 25px;
+  }
+
+  .edit-card {
+    padding: 25px 20px;
+  }
+
+  .avatar-upload {
+    align-items: flex-start;
+  }
+}

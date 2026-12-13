@@ -1,0 +1,856 @@
+
+/* =========================
+   观测日志页面
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f6f4ec;
+    color: #344c3b;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+.records-page {
+    width: 86%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+
+/* 页面标题 */
+
+.page-heading {
+    padding: 65px 0 35px;
+}
+
+.english-title {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #858c7c;
+    margin-bottom: 18px;
+}
+
+.page-heading h1 {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.page-heading > p:last-of-type {
+    font-size: 13px;
+    color: #858c7c;
+    line-height: 1.9;
+}
+
+.heading-line {
+    width: 50px;
+    height: 2px;
+    background-color: #578e5b;
+    margin-top: 25px;
+}
+
+
+/* 记录统计 */
+
+.record-summary {
+    display: flex;
+    gap: 1px;
+    background-color: #e4e5d9;
+    margin-bottom: 45px;
+}
+
+.summary-item {
+    flex: 1;
+    padding: 22px;
+    background-color: #eeeee5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.summary-number {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: #578e5b;
+}
+
+.summary-label {
+    font-size: 12px;
+    color: #858c7c;
+}
+
+
+/* 左右布局 */
+
+.record-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.record-form-panel,
+.record-list-panel {
+    min-width: 0;
+}
+
+
+/* 模块标题 */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e2e1d6;
+    margin-bottom: 25px;
+}
+
+.section-number {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: #a8b69a;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #9ba18f;
+}
+
+
+/* 表单 */
+
+.record-form-panel {
+    padding: 28px;
+    background-color: #eeeee5;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: #536455;
+    margin-bottom: 9px;
+}
+
+.form-group label span {
+    color: #b87962;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #d9ddcf;
+    background-color: #f9f8f2;
+    color: #344c3b;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    border-radius: 2px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #829875;
+    box-shadow: 0 0 0 3px rgba(130, 152, 117, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background-color: #344c3b;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #578e5b;
+}
+
+.submit-btn span {
+    margin-left: 10px;
+}
+
+
+/* 记录列表 */
+
+.record-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.record-filter label {
+    font-size: 12px;
+    color: #858c7c;
+}
+
+.record-filter select {
+    padding: 7px 12px;
+    border: 1px solid #d9ddcf;
+    background-color: #f9f8f2;
+    color: #536455;
+    font-size: 12px;
+    outline: none;
+}
+
+
+/* 时间线 */
+
+.timeline {
+    position: relative;
+    padding-left: 28px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background-color: #d5ddcf;
+}
+
+.record-card {
+    position: relative;
+    background-color: #fffef9;
+    padding: 22px;
+    margin-bottom: 22px;
+    border: 1px solid #ebe9df;
+    animation: showRecord 0.35s ease;
+}
+
+.record-card::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 26px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: #829875;
+    border: 3px solid #f6f4ec;
+}
+
+@keyframes showRecord {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.record-date {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: #829875;
+    margin-bottom: 12px;
+}
+
+.record-card h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.record-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #858c7c;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.record-note-text {
+    padding-top: 13px;
+    border-top: 1px dashed #e2e1d6;
+    font-size: 12px;
+    color: #7d877a;
+    line-height: 1.9;
+    word-break: break-word;
+    /* 文本溢出省略：观察笔记写太长时只显示两行，超出部分用省略号收尾 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.record-delete {
+    margin-top: 15px;
+    padding: 6px 12px;
+    border: 1px solid #e4d8cf;
+    background: transparent;
+    color: #a47d69;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.record-delete:hover {
+    background-color: #f5ebe4;
+}
+
+.empty-record {
+    text-align: center;
+    padding: 60px 15px;
+    color: #929987;
+}
+
+.empty-record span {
+    font-size: 30px;
+    color: #a8b69a;
+}
+
+.empty-record p {
+    font-size: 14px;
+    margin: 12px 0 7px;
+}
+
+.empty-record small {
+    font-size: 11px;
+}
+
+
+/* 观察者交流区 */
+
+.community-section {
+    margin-top: 85px;
+}
+
+.community-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e2e1d6;
+}
+
+.community-heading h2 {
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.community-intro {
+    font-size: 13px;
+    color: #858c7c;
+}
+
+.comment-panel {
+    padding: 30px;
+    background-color: #eeeee5;
+}
+
+.comment-form {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #dfe1d6;
+}
+
+.comment-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comment-inputs textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9ddcf;
+    background-color: #f9f8f2;
+    color: #344c3b;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.comment-inputs textarea:focus {
+    border-color: #829875;
+}
+
+.comment-inputs textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.comment-submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.comment-submit span {
+    font-size: 11px;
+    color: #9ba18f;
+}
+
+.comment-submit button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #344c3b;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.comment-submit button:hover {
+    background-color: #578e5b;
+}
+
+
+/* 评论列表 */
+
+/* =========================
+   论坛评论区
+========================= */
+
+.comment-list {
+    padding-top: 10px;
+}
+
+/* 主评论 */
+
+.comment-item {
+    padding: 24px 0;
+    border-bottom: 1px solid #dfe1d6;
+}
+
+.comment-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.comment-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.comment-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e2e7d9;
+    flex-shrink: 0;
+}
+
+.default-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #829875;
+    font-size: 18px;
+}
+
+.comment-user {
+    font-size: 13px;
+    font-weight: 600;
+    color: #536455;
+}
+
+.comment-time {
+    font-size: 11px;
+    color: #a0a594;
+}
+
+.comment-text {
+    padding-left: 48px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #667366;
+    word-break: break-word;
+}
+
+/* 回复按钮 */
+
+.comment-actions {
+    display: flex;
+    gap: 16px;
+    padding-left: 48px;
+    margin-top: 10px;
+}
+
+.comment-actions button {
+    border: none;
+    background: transparent;
+    color: #829875;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.comment-actions button:hover {
+    color: #344c3b;
+}
+
+/* 回复输入框 */
+
+.reply-form {
+    margin: 15px 0 15px 48px;
+    padding: 15px;
+    background-color: #f6f5ed;
+}
+
+.reply-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d9ddcf;
+    background-color: #fffef9;
+    color: #344c3b;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.reply-form textarea:focus {
+    border-color: #829875;
+}
+
+.reply-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.reply-form-actions button {
+    padding: 7px 13px;
+    border: none;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.reply-cancel {
+    background-color: #e7e8df;
+    color: #667366;
+}
+
+.reply-submit {
+    background-color: #344c3b;
+    color: #fff;
+}
+
+/* 回复列表 */
+
+.reply-list {
+    margin: 18px 0 0 48px;
+    padding-left: 22px;
+}
+
+.reply-item {
+    position: relative;
+    padding: 14px 0;
+    border-bottom: 1px dashed #e2e1d6;
+}
+
+/* 伪元素 + 定位：每条回复左侧一个小圆点，代替原来的整条竖线 */
+.reply-item::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: -22px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #dfe5d7;
+}
+
+.reply-item:last-child {
+    border-bottom: none;
+}
+
+.reply-item .comment-avatar {
+    width: 30px;
+    height: 30px;
+}
+
+.reply-item .comment-user {
+    font-size: 12px;
+}
+
+.reply-item .comment-text {
+    padding-left: 40px;
+    font-size: 12px;
+}
+
+.reply-item .comment-actions {
+    padding-left: 40px;
+}
+
+/* 空评论 */
+
+.empty-comment {
+    text-align: center;
+    padding: 35px 0;
+    font-size: 13px;
+    color: #929987;
+}
+
+/* 手机适配 */
+
+@media (max-width: 600px) {
+    .comment-top {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .comment-time {
+        padding-top: 5px;
+        white-space: nowrap;
+    }
+
+    .comment-text,
+    .comment-actions {
+        padding-left: 0;
+    }
+
+    .reply-list {
+        margin-left: 15px;
+        padding-left: 12px;
+    }
+
+    .reply-form {
+        margin-left: 0;
+    }
+}
+
+/* 评论用户头像 */
+
+.comment-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.comment-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e2e7d9;
+}
+
+.default-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #829875;
+    font-size: 17px;
+}
+
+.comment-user {
+    font-size: 13px;
+    font-weight: 500;
+    color: #536455;
+}
+
+.comment-time {
+    font-size: 11px;
+    color: #a0a594;
+}
+
+.comment-text {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #7d877a;
+    word-break: break-word;
+}
+
+.comment-delete {
+    margin-top: 10px;
+    border: none;
+    background: transparent;
+    color: #a47d69;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.empty-comment {
+    text-align: center;
+    padding: 35px 0;
+    font-size: 13px;
+    color: #929987;
+}
+
+
+/* 文明观鸟提示 */
+
+.record-note {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 60px 0 75px;
+    padding: 25px 30px;
+    background-color: #eaece2;
+}
+
+.record-note > span {
+    font-size: 28px;
+    color: #829875;
+}
+
+.record-note h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.record-note p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #858c7c;
+}
+
+
+/* 页脚 */
+
+.footer {
+    background-color: #344c3b;
+    color: #e9ebdf;
+    padding: 35px 7% 20px;
+}
+
+.footer-content {
+    text-align: center;
+    padding-bottom: 25px;
+}
+
+.footer-logo {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.footer-content p {
+    font-size: 12px;
+    color: #c1cbbb;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: #aeb9ac;
+}
+
+
+/* 平板 */
+
+@media (max-width: 900px) {
+    .records-page {
+        width: 90%;
+    }
+
+    .record-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+}
+
+
+/* 手机 */
+
+@media (max-width: 600px) {
+    .page-heading {
+        padding: 45px 0 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .record-summary {
+        flex-direction: column;
+    }
+
+    .summary-item {
+        padding: 15px 20px;
+    }
+
+    .summary-number {
+        font-size: 23px;
+    }
+
+    .record-form-panel {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .comment-panel {
+        padding: 18px;
+    }
+
+    .community-heading h2 {
+        font-size: 21px;
+    }
+
+    .community-intro {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .record-note {
+        padding: 20px;
+        align-items: flex-start;
+    }
+
+    .comment-submit {
+        align-items: flex-end;
+        gap: 10px;
+    }
+}

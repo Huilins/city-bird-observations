@@ -1,0 +1,485 @@
+/* ==========================================================
+   鸟类档案页样式（bird-detail.html）
+   导航栏样式已移到 css/navbar.css，三页共用
+   ========================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f6f4ec;
+  color: #344c3b;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 页面主体 */
+.container {
+  width: 84%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 面包屑导航 */
+.breadcrumb {
+  padding: 28px 0 20px;
+  font-size: 13px;
+  color: #858c7c;
+}
+
+.breadcrumb a:hover {
+  color: #578e5b;
+}
+
+.breadcrumb span {
+  margin: 0 9px;
+}
+
+/* 鸟类主视觉 */
+.bird-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 430px;
+  background-color: #f0ecdf;
+  margin-bottom: 65px;
+}
+
+.hero-image {
+  height: 430px;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-info {
+  padding: 55px 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.english-label {
+  color: #858c7c;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.hero-info h1 {
+  font-size: 42px;
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+}
+
+.english-name {
+  font-size: 17px;
+  color: #858c7c;
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+.hero-description {
+  font-size: 15px;
+  color: #536455;
+  line-height: 2;
+  margin-bottom: 28px;
+}
+
+.bird-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bird-tags span {
+  padding: 5px 14px;
+  border: 1px solid #a8b69a;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #536455;
+}
+
+/* 基础资料 */
+.section-title {
+  margin-bottom: 25px;
+}
+
+.section-title small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #858c7c;
+  margin-bottom: 6px;
+}
+
+.section-title h2 {
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.basic-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: #fffefa;
+  border: 1px solid #e9e6dc;
+  margin-bottom: 70px;
+}
+
+.info-item {
+  padding: 25px 20px;
+  border-right: 1px solid #e9e6dc;
+}
+
+.info-item:last-child {
+  border-right: none;
+}
+
+.info-item small {
+  display: block;
+  color: #858c7c;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.info-item p {
+  font-size: 16px;
+  color: #344c3b;
+}
+
+/* 详细介绍 */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 65px;
+  margin-bottom: 80px;
+}
+
+.detail-content {
+  min-width: 0;
+}
+
+.detail-section {
+  padding-bottom: 35px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid #dedfd4;
+}
+
+.detail-section h3 {
+  font-size: 21px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.detail-section p {
+  font-size: 15px;
+  line-height: 2.1;
+  color: #647365;
+}
+
+/* 右侧目录 */
+.side-card {
+  align-self: start;
+  position: sticky;
+  top: 110px;
+  padding: 25px;
+  background-color: #f0ecdf;
+}
+
+.side-card h3 {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.side-card a {
+  display: block;
+  padding: 10px 0;
+  font-size: 13px;
+  color: #647365;
+  border-bottom: 1px solid #d6d4c8;
+  transition: 0.3s;
+}
+
+.side-card a:hover {
+  color: #578e5b;
+  padding-left: 5px;
+}
+
+.side-tip {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #d6d4c8;
+  font-size: 13px;
+  color: #647365;
+  line-height: 1.9;
+}
+
+/* 观测提示 */
+.observation-box {
+  background-color: #344c3b;
+  color: #f6f4ec;
+  padding: 35px;
+  margin-bottom: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.observation-box small {
+  display: block;
+  color: #a8b69a;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.observation-box h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.observation-box p {
+  font-size: 14px;
+  color: #d6ded2;
+  line-height: 1.9;
+}
+
+.observation-number {
+  font-size: 54px;
+  color: #a8b69a;
+  font-weight: 300;
+  flex-shrink: 0;
+}
+
+/* 相关鸟类 */
+.related-section {
+  margin-bottom: 90px;
+}
+
+.related-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.related-card {
+  background-color: #fffefa;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.related-card:hover {
+  transform: translateY(-5px);
+}
+
+.related-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.related-info {
+  padding: 17px 20px;
+}
+
+.related-info h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.related-info p {
+  font-size: 12px;
+  color: #858c7c;
+  font-style: italic;
+}
+
+/* 返回图鉴 */
+.back-area {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.back-button {
+  display: inline-block;
+  padding: 11px 30px;
+  border: 1px solid #578e5b;
+  color: #344c3b;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.back-button:hover {
+  background-color: #344c3b;
+  color: #f6f4ec;
+}
+
+/* 页脚 */
+.footer {
+  background-color: #344c3b;
+  color: #f6f4ec;
+  padding: 45px 8%;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-logo {
+  font-size: 24px;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.footer p {
+  color: #c3cdbf;
+  font-size: 12px;
+}
+
+.footer-right {
+  font-size: 12px;
+  color: #c3cdbf;
+}
+
+/* 返回顶部 */
+.top-button {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background-color: #578e5b;
+  color: #ffffff;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+
+/* 按钮里的向上图标（iconfont 字体图标） */
+.top-button .iconfont {
+  font-size: 20px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.top-button.show {
+  display: flex;
+}
+
+/* 平板 */
+@media (max-width: 900px) {
+  .container {
+    width: 90%;
+  }
+
+  .bird-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-info {
+    padding: 30px;
+  }
+
+  .hero-info h1 {
+    font-size: 34px;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr 220px;
+    gap: 30px;
+  }
+}
+
+/* 手机 */
+@media (max-width: 650px) {
+.container {
+    width: 90%;
+  }
+
+  .bird-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    height: 260px;
+  }
+
+  .hero-info {
+    padding: 30px 25px;
+  }
+
+  .hero-info h1 {
+    font-size: 32px;
+  }
+
+  .basic-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .info-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .info-item:nth-child(1),
+  .info-item:nth-child(2) {
+    border-bottom: 1px solid #e9e6dc;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-card {
+    position: static;
+    order: -1;
+  }
+
+  .observation-box {
+    padding: 25px;
+  }
+
+  .observation-number {
+    font-size: 38px;
+  }
+
+  .related-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .related-card img {
+    height: 130px;
+  }
+
+  .related-info {
+    padding: 12px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+    
